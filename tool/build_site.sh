@@ -2,6 +2,7 @@
 # Puts the website together in build/site/ (git-ignored: the game in it
 # carries the original files):
 #   index.html …   the landing page, from site/
+#   stats/         the visit counter (hit.php, dashboard.php, visits.js)
 #   play/          the web build of the game
 #   download/      the newest APK from dist/
 #
@@ -16,6 +17,7 @@ mkdir -p "$OUT/download"
 flutter build web --release --no-web-resources-cdn --base-href /play/
 cp -R build/web "$OUT/play"
 cp site/*.html site/*.css site/*.js site/*.txt site/*.xml site/*.png "$OUT/"
+cp -R site/stats "$OUT/stats"
 cp web/icons/Icon-512.png "$OUT/icon.png"
 ZIP=$(ls -t dist/space-cadet-*.zip 2>/dev/null | head -1)
 if [ -n "$ZIP" ]; then

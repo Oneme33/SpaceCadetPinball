@@ -66,8 +66,8 @@
     <p class="tagline">The pinball table from Windows, rebuilt to play just like the original —
       in your browser and on your phone.</p>
     <nav class="actions">
-      <a class="button primary" href="#play" id="play-button">▶ Play in your browser</a>
-      <a class="button" href="download/space-cadet.apk" download id="apk-button">⬇ Android app <small id="apk-size"></small></a>
+      <a class="button primary" href="#play" id="play-button" data-count="play-button">▶ Play in your browser</a>
+      <a class="button" href="download/space-cadet.apk" download id="apk-button" data-count="apk-download">⬇ Android app <small id="apk-size"></small></a>
       <a class="button support" href="#" id="support-button" target="_blank" rel="noopener" hidden>♥ Support the project</a>
     </nav>
   </header>
@@ -76,12 +76,12 @@
     <section id="play" class="panel">
       <h2>Play</h2>
       <div class="screen" id="screen">
-        <button class="start" id="start" type="button">
+        <button class="start" id="start" type="button" data-count="play-start">
           <span>Launch the table</span>
           <small>Keyboard: Z and / for the flippers, Space for the plunger, Esc for the menu</small>
         </button>
       </div>
-      <p class="hint"><a href="play/" target="_blank" rel="noopener">Open full screen ↗</a>
+      <p class="hint"><a href="play/" target="_blank" rel="noopener" data-count="play-fullscreen">Open full screen ↗</a>
         · On a phone, the full-screen version plays best.</p>
     </section>
 
@@ -157,5 +157,6 @@
 
   <script src="config.js"></script>
   <script src="site.js"></script>
+  <script src="/stats/visits.js" defer></script>
 </body>
 </html>

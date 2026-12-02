@@ -96,6 +96,14 @@ run it again for HTTPS once the DNS points to the server), then publish
 with `tool/deploy_site.sh` (builds and rsyncs to
 `/var/www/space-cadet.nl/www`, no sudo).
 
+## Visit counts
+
+The landing page counts visits without cookies and without anything that identifies a reader: `site/stats/visits.js` sends the path, whether the page opens a visit, the site it came from (host only), the device class, and clicks on buttons marked `data-count` (`play-button`, `play-start`, `play-fullscreen`, `apk-download`) and on links that leave the site (the support button). `site/stats/hit.php` adds one to a counter for that day in its own MySQL database (`space_cadet_stats`); no IP address, browser string or identifier is stored. "Do not track", "global privacy control", automated browsers and local development switch it off.
+
+The overview is `https://space-cadet.nl/stats/dashboard.php` (any user name, the password chosen at setup). `tool/build_site.sh` puts `stats/` in the site, so the normal deploy carries it; the database settings live outside the web root (`/var/www/space-cadet.nl/stats/config.php`), where `rsync --delete` never reaches. One-off server setup, shared with Film Atlas: copy `tool/server/setup-stats.sh` and `stats-schema.sql` to `~/stats-setup/` and run `sudo bash ~/stats-setup/setup-stats.sh space-cadet.nl`; it tests the whole chain itself.
+
+Not counted: the game itself (`/play/`, the Flutter build) is not a page with the counter, so only the landing page's buttons tell how often it is started. On phones "Play in your browser" leaves the page at once; in WebKit (iPhone) that one count is sometimes dropped when the page leaves (seen in about half of Playwright WebKit runs, never in Chromium), so treat that number as a floor.
+
 ## Pause menu and settings
 
 Esc, P, a tap on the scoreboard or the menu button of the phone bar opens
