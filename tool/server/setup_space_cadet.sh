@@ -33,6 +33,8 @@ if [ -n "$ip" ] && [ "$(dig +short A $SITE | tail -1)" = "$ip" ] && [ "$(dig +sh
   certbot --apache -d "$SITE" -d "www.$SITE" --redirect --non-interactive --agree-tos --keep-until-expiring \
     ${CERTBOT_EMAIL:+-m "$CERTBOT_EMAIL"} ${CERTBOT_EMAIL:---register-unsafely-without-email}
   echo "HTTPS is on."
+  # One host for Google: www.space-cadet.nl goes to space-cadet.nl (idempotent).
+  bash "$HERE/www-redirect.sh"
 else
   echo "DNS for $SITE and www.$SITE does not point to this server ($ip) yet."
   echo "Once it does, run this script again for HTTPS."

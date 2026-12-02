@@ -22,7 +22,8 @@ Een lijstje voor de komende tijd, ruwweg van klein naar groot.
 
 ## Site en verspreiding
 - [ ] Doneerknop invullen (`site/config.js`).
-- [ ] De site aanmelden bij Google Search Console en de sitemap insturen.
+- [x] De site is aangemeld bij Google Search Console.
+- [x] De sitemap (`https://space-cadet.nl/sitemap.xml`) staat in Search Console.
 - [ ] Screenshots en een korte video op de site.
 - [ ] Een eigen tafel met eigen art, geluid en muziek, zodat alles van ons is en vrij gedeeld kan worden.
 - [ ] Een iOS-versie (vraagt een Mac met Xcode en een Apple-ontwikkelaarsaccount).
