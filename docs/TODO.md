@@ -9,6 +9,8 @@ dag, bijna twee derde via Bing; 3 klikken op Ko-fi, 0 donaties).
 - [ ] **Doneervraag in het spel**: een rustige regel in het game-over-scherm
   (hooguit eens per paar potjes, nooit tijdens het spelen) en een link in het
   pauzemenu. *Eerst een ontwerp laten zien voordat het gebouwd wordt.*
+  De volgende APK (met het tweekleurige logo) pas maken als deze doneerlinks
+  in het spel zitten.
 - [ ] **Meten**: afgemaakte potjes, en klikken op de doneerknop per plek
   (homepage, onderaan, game over, menu) in het eigen dashboard.
 - [ ] **SEO homepage**: kortere title met "online" en "free", een betere
