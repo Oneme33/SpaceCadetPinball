@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show KeyEventResult;
+import 'package:url_launcher/url_launcher.dart';
 
 import '../dat/pinball_data.dart';
 import 'assets/original_assets.dart';
@@ -22,6 +23,7 @@ import 'feedback/haptic_manager.dart';
 import 'game_state.dart';
 import 'graphics.dart';
 import 'settings.dart';
+import 'support.dart';
 import 'stats/visit_stats.dart';
 import 'gameplay/game_timers.dart';
 import 'gameplay/nudge.dart';
@@ -774,12 +776,38 @@ class SpaceCadetGame extends FlameGame with KeyboardEvents {
     } else if (from == GamePhase.paused && _musicStarted) {
       audio.playMusic();
     }
+    if (to == GamePhase.gameOver) {
+      final finished = settings.gamesFinished + 1;
+      settings.gamesFinished = finished;
+      _asksSupport = Support.asks(
+        finished: finished,
+        followed: settings.supportFollowed,
+      );
+    }
     _overlay(pauseOverlay, to == GamePhase.paused);
     _overlay(attractOverlay, to == GamePhase.attract);
     _overlay(gameOverOverlay, to == GamePhase.gameOver);
     // A game played to the end, for the site's counts.
     if (to == GamePhase.gameOver) countVisitEvent('game-over');
     if (from == GamePhase.paused) physics.resetClock();
+  }
+
+  bool _asksSupport = false;
+
+  /// Whether this game-over screen offers the support link.
+  bool get asksSupport => _asksSupport;
+
+  /// Opens the support page in the browser; [place] says where it was
+  /// tapped, for the site's counts.
+  Future<void> openSupport(String place) async {
+    settings.supportFollowed = true;
+    countVisitEvent('support-$place');
+    final url = Support.urlFor(PlatformDispatcher.instance.locale);
+    try {
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } on Object {
+      // No browser to open it in: nothing to do.
+    }
   }
 
   void _overlay(String name, bool show) =>

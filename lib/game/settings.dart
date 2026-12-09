@@ -81,6 +81,29 @@ class Settings {
   bool get easy => _easy;
   set easy(bool v) => _set('easy_mode', _easy = v);
 
+  /// Games played to the end, for when the game-over screen asks for
+  /// support.
+  int get gamesFinished {
+    try {
+      return _prefs?.getInt('games_finished') ?? 0;
+    } on Object {
+      return 0;
+    }
+  }
+
+  set gamesFinished(int v) {
+    try {
+      _prefs?.setInt('games_finished', v);
+    } on Object {
+      // Not stored.
+    }
+  }
+
+  /// Whether the player once followed the support link.
+  late bool _supportFollowed = _get('support_followed', false);
+  bool get supportFollowed => _supportFollowed;
+  set supportFollowed(bool v) => _set('support_followed', _supportFollowed = v);
+
   /// Easy mode keeps its own high scores.
   static String _scoresKey(bool easy) =>
       easy ? 'high_scores_easy' : 'high_scores';

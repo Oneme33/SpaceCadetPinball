@@ -22,14 +22,12 @@ Map<String, Widget Function(BuildContext, SpaceCadetGame)> overlayBuilders() =>
     {
       SpaceCadetGame.pauseOverlay: (context, game) => _PauseMenu(game: game),
       SpaceCadetGame.hudOverlay: (context, game) => _PhoneHud(game: game),
-      SpaceCadetGame.gameOverOverlay: (context, game) => _Banner(
-        title: 'Game Over',
-        hint: 'Press F2 or Enter, or tap, for a new game',
-        onTap: game.startGame,
-      ),
+      SpaceCadetGame.gameOverOverlay: (context, game) => _GameOver(game: game),
       SpaceCadetGame.attractOverlay: (context, game) => _Banner(
         title: '3D Pinball — Space Cadet',
-        hint: 'Press F2 or Enter, or tap, to start',
+        hint: _touch(game)
+            ? 'Tap to start'
+            : 'Press F2 or Enter, or click, to start',
         onTap: game.startGame,
       ),
     };
@@ -46,6 +44,86 @@ const _red = Color(0xFFD42A2A);
 
 const _label = TextStyle(color: _white, fontSize: 14, height: 1.3);
 const _small = TextStyle(color: _grey, fontSize: 12, height: 1.3);
+
+/// Every title (GAME PAUSED, GAME OVER, HOW TO PLAY…): the same red capitals.
+final _heading = _label.copyWith(color: _red, letterSpacing: 2);
+
+/// Phones and tablets: no keys to mention, buttons to tap.
+bool _touch(SpaceCadetGame game) =>
+    defaultTargetPlatform == TargetPlatform.android ||
+    defaultTargetPlatform == TargetPlatform.iOS ||
+    game.layoutOnScreen.mode == LayoutMode.phone;
+
+const _pink = Color(0xFFFF8FB0);
+
+/// The game-over screen: a New Game button (on a phone there is no F2),
+/// and now and then a line about the project with a support button.
+class _GameOver extends StatelessWidget {
+  const _GameOver({required this.game});
+  final SpaceCadetGame game;
+
+  @override
+  Widget build(BuildContext context) {
+    final asks = game.asksSupport;
+    return ColoredBox(
+      color: const Color(0x99000000),
+      child: Center(
+        child: _Frame(
+          width: 340,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('GAME OVER', textAlign: TextAlign.center, style: _heading),
+              if (!_touch(game)) ...[
+                const SizedBox(height: 6),
+                const Text(
+                  'Press F2 or Enter for a new game',
+                  textAlign: TextAlign.center,
+                  style: _small,
+                ),
+              ],
+              if (asks) ...[
+                const SizedBox(height: 12),
+                Container(height: 2, color: _metalDark),
+                const SizedBox(height: 12),
+                const Text(
+                  'Space Cadet is free and without ads. '
+                  'Next on the list: Pinball Fantasies.',
+                  textAlign: TextAlign.center,
+                  style: _label,
+                ),
+              ],
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  if (asks) ...[
+                    Expanded(
+                      child: _Row(
+                        label: '♥ Support',
+                        color: _pink,
+                        center: true,
+                        onTap: () => game.openSupport('game-over'),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                  ],
+                  Expanded(
+                    child: _Row(
+                      label: 'New Game',
+                      center: true,
+                      onTap: game.startGame,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class _Banner extends StatelessWidget {
   const _Banner({required this.title, required this.hint, required this.onTap});
@@ -68,9 +146,9 @@ class _Banner extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  title,
+                  title.toUpperCase(),
                   textAlign: TextAlign.center,
-                  style: _label.copyWith(fontSize: 20, color: _red),
+                  style: _heading,
                 ),
                 const SizedBox(height: 6),
                 Text(hint, textAlign: TextAlign.center, style: _small),
@@ -335,11 +413,7 @@ class _PauseMenuState extends State<_PauseMenu> {
       children: [
         _FlyingCadet(car: game.cadetCarImage),
         const SizedBox(height: 10),
-        Text(
-          'GAME PAUSED',
-          textAlign: TextAlign.center,
-          style: _label.copyWith(color: _red, letterSpacing: 2),
-        ),
+        Text('GAME PAUSED', textAlign: TextAlign.center, style: _heading),
         const SizedBox(height: 10),
         Row(
           children: [
@@ -436,12 +510,21 @@ class _PauseMenuState extends State<_PauseMenu> {
             value: s.haptics ? 'On' : 'Off',
             onTap: () => setState(() => s.haptics = !s.haptics),
           ),
-        const SizedBox(height: 8),
-        const Text(
-          'Esc or P to resume',
-          textAlign: TextAlign.center,
-          style: _small,
+        const SizedBox(height: 6),
+        _Row(
+          label: '♥ Support the project',
+          value: '↗',
+          color: _pink,
+          onTap: () => game.openSupport('menu'),
         ),
+        if (!_touch(game)) ...[
+          const SizedBox(height: 8),
+          const Text(
+            'Esc or P to resume',
+            textAlign: TextAlign.center,
+            style: _small,
+          ),
+        ],
       ],
     );
   }
@@ -452,11 +535,7 @@ class _PauseMenuState extends State<_PauseMenu> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          'HOW TO PLAY',
-          textAlign: TextAlign.center,
-          style: _label.copyWith(color: _red, letterSpacing: 2),
-        ),
+        Text('HOW TO PLAY', textAlign: TextAlign.center, style: _heading),
         const SizedBox(height: 10),
         ConstrainedBox(
           constraints: BoxConstraints(maxHeight: maxHeight - 120),
@@ -530,11 +609,7 @@ class _PauseMenuState extends State<_PauseMenu> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          'HIGH SCORES',
-          textAlign: TextAlign.center,
-          style: _label.copyWith(color: _red, letterSpacing: 2),
-        ),
+        Text('HIGH SCORES', textAlign: TextAlign.center, style: _heading),
         const SizedBox(height: 10),
         table('Normal', s.highScoresFor(easy: false)),
         table('Easy', s.highScoresFor(easy: true)),
@@ -734,12 +809,16 @@ class _Row extends StatelessWidget {
     required this.onTap,
     this.value,
     this.enabled = true,
+    this.color = _white,
+    this.center = false,
   });
 
   final String label;
   final String? value;
   final VoidCallback onTap;
   final bool enabled;
+  final Color color;
+  final bool center;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -758,7 +837,8 @@ class _Row extends StatelessWidget {
                 Expanded(
                   child: Text(
                     label,
-                    style: _label.copyWith(color: enabled ? _white : _grey),
+                    textAlign: center ? TextAlign.center : TextAlign.start,
+                    style: _label.copyWith(color: enabled ? color : _grey),
                   ),
                 ),
                 if (value case final v?)
