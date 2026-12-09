@@ -81,6 +81,9 @@ class Plunger {
     boost = math.min(boost + pullbackIncrement, maxPullback);
   }
 
+  /// How far the plunger is pulled back, 0 to 1, for the drawn HD rod.
+  double get pull => _pulling ? boost / maxPullback : 0;
+
   /// Sprite index, as `TPlunger::PullbackTimer`.
   int get frame => _pulling ? ((frames - 1) * boost / maxPullback).floor() : 0;
 

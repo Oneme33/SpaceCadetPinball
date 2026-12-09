@@ -314,12 +314,6 @@ class SpaceCadetGame extends FlameGame with KeyboardEvents {
 
     if (originals != null) {
       world.add(TableArt(originals, graphics));
-      Future<void> sprite(ComponentType type, int Function(int) frame) async {
-        final frames = await originals.framesFor(layout.ofType(type).first);
-        world.add(
-          ComponentSprite(frames, () => frame(frames.length), graphics),
-        );
-      }
 
       final withArt = [
         for (final p in table.parts)
@@ -332,7 +326,17 @@ class SpaceCadetGame extends FlameGame with KeyboardEvents {
         final p = withArt[i];
         world.add(ComponentSprite(allFrames[i], () => p.frame, graphics));
       }
-      await sprite(ComponentType.plunger, (_) => table.plunger.frame);
+      final plungerFrames = await originals.framesFor(
+        layout.ofType(ComponentType.plunger).first,
+      );
+      world.add(
+        PlungerSprite(
+          plungerFrames,
+          () => table.plunger.frame,
+          graphics,
+          () => table.plunger.pull,
+        ),
+      );
       for (final (type, flipper) in [
         (ComponentType.flipperLeft, table.leftFlipper),
         (ComponentType.flipperRight, table.rightFlipper),
@@ -342,7 +346,17 @@ class SpaceCadetGame extends FlameGame with KeyboardEvents {
           flipper.spec.originX,
           flipper.spec.originY,
         );
-        world.add(FlipperSprite(frames, flipper, pivot, graphics));
+        world.add(
+          FlipperSprite(
+            frames,
+            flipper,
+            pivot,
+            graphics,
+            camera: projection is CameraProjection
+                ? projection as CameraProjection
+                : null,
+          ),
+        );
       }
     } else {
       world

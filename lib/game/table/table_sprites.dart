@@ -6,6 +6,8 @@ import '../assets/original_assets.dart';
 import '../graphics.dart';
 import '../physics/flipper.dart';
 import 'ball_renderer.dart';
+import 'camera_projection.dart';
+import 'hd_parts.dart';
 import 'space_cadet_table.dart';
 import 'table_projection.dart';
 
@@ -34,16 +36,26 @@ class FlipperSprite extends ComponentSprite {
     List<SpriteFrame?> frames,
     this.flipper,
     this.pivot,
-    Graphics graphics,
-  ) : super(frames, () => flipper.frame(frames.length), graphics);
+    Graphics graphics, {
+    this.camera,
+  }) : super(frames, () => flipper.frame(frames.length), graphics);
 
   final Flipper flipper;
+
+  /// For the drawn HD flipper.
+  final CameraProjection? camera;
 
   /// The pivot on screen.
   final Offset pivot;
 
   @override
   void render(Canvas canvas) {
+    final cam = camera;
+    if (cam != null && graphics.hd) {
+      // Negative z is up in the original camera.
+      HdParts.flipper(canvas, cam, flipper, height: -.42, rim: .08);
+      return;
+    }
     final s = flipper.length;
     if (s == 1) return super.render(canvas);
     canvas
@@ -53,6 +65,21 @@ class FlipperSprite extends ComponentSprite {
       ..translate(-pivot.dx, -pivot.dy);
     super.render(canvas);
     canvas.restore();
+  }
+}
+
+/// The plunger: its original frames, or in HD the drawn rod, which slides
+/// smoothly with the pull.
+class PlungerSprite extends ComponentSprite {
+  PlungerSprite(super.frames, super.frame, super.graphics, this.pull);
+
+  /// 0 at rest, 1 fully pulled back.
+  final double Function() pull;
+
+  @override
+  void render(Canvas canvas) {
+    if (graphics.hd) return HdParts.plunger(canvas, pull());
+    super.render(canvas);
   }
 }
 

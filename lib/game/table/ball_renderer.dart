@@ -5,6 +5,7 @@ import '../../dat/dat_bitmap.dart';
 import '../assets/original_assets.dart';
 import '../graphics.dart';
 import 'camera_projection.dart';
+import 'hd_parts.dart';
 
 /// Draws a ball the way the original does (`TBall::Repaint`,
 /// `render::paint_balls`):
@@ -72,8 +73,8 @@ class BallRenderer {
     final top = (p.dy - image.height ~/ 2).floor();
     final zmap = tableDepth;
     final depth = normalizedDepth(projection.depth(x, y, z));
-    if (zmap != null && graphics.hdFor(sprite.group) != null) {
-      _renderSmooth(canvas, sprite, left, top, zmap, depth);
+    if (zmap != null && graphics.hd) {
+      _renderSmooth(canvas, sprite, left, top, zmap, depth, p);
       return;
     }
     graphics.drawBitmap(
@@ -112,7 +113,8 @@ class BallRenderer {
     }
   }
 
-  /// HD: the same depth test, but the ball is clipped along a smooth
+  /// HD: the ball is drawn ([HdParts.ball]) and gets the same depth test,
+  /// but is clipped along a smooth
   /// outline through the hidden pixels instead of having whole classic
   /// pixels of table painted over it, which shows as steps on the smooth
   /// HD ball where it passes behind a rail.
@@ -123,6 +125,7 @@ class BallRenderer {
     int top,
     ZMap zmap,
     int depth,
+    Offset centre,
   ) {
     final w = sprite.image.width, h = sprite.image.height;
     // Visibility at the pixel centres of the sprite plus a one-pixel ring.
@@ -141,12 +144,9 @@ class BallRenderer {
         }
       }
     }
-    void draw() => graphics.drawBitmap(
-      canvas,
-      sprite.image,
-      sprite.group,
-      Offset(left.toDouble(), top.toDouble()),
-    );
+    // Drawn, not the upscaled sprite: sharp at any zoom, and it moves by
+    // fractions of a pixel instead of jumping whole classic pixels.
+    void draw() => HdParts.ball(canvas, centre, w / 2);
     if (hidden == 0) return draw();
     if (hidden == gw * gh) return;
 

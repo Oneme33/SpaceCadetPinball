@@ -7,6 +7,9 @@
 //
 //   dart run tool/make_hd.dart --esrgan path/to/realesrgan-ncnn-vulkan [--python python3]
 //
+// The table's small parts go through the anime model and then
+// tool/hd_polish_parts.py, which gives them clean outlines.
+//
 // The lamps and the ball are done by tool/hd_small_sprites.py instead:
 // ESRGAN turns a lamp of a few pixels into a rectangle and the small balls
 // square. Round lamps are redrawn round, other lamps go through xBRZ, the
@@ -93,6 +96,36 @@ void main(List<String> args) {
     );
   }
 
+  // The table's small parts (bumpers, targets, rollovers, flags, …): the
+  // anime model, whose outlines tool/hd_polish_parts.py then redraws.
+  const drawnInHd = {
+    ComponentType.light,
+    ComponentType.plunger,
+    ComponentType.flipperLeft,
+    ComponentType.flipperRight,
+  };
+  final parts = [
+    for (final c in data.components)
+      if (!drawnInHd.contains(c.type))
+        for (var i = 0; i < c.states.length; i++)
+          if (data.stateGroup(c.group, i) case final g when g >= 0)
+            if (File('${src.path}/g$g.png').existsSync()) g,
+  ];
+  final flags = [
+    for (final c in data.components)
+      if (c.type == ComponentType.flagSpinner)
+        for (var i = 0; i < c.states.length; i++) data.stateGroup(c.group, i),
+  ];
+  final partsSrc = Directory('build/hd/parts_src')..createSync();
+  final partsOut = Directory('build/hd/parts_anime')..createSync();
+  for (final f in [...partsSrc.listSync(), ...partsOut.listSync()]) {
+    f.deleteSync();
+  }
+  for (final g in parts) {
+    File('${src.path}/g$g.png').copySync('${partsSrc.path}/g$g.png');
+  }
+  upscale(partsSrc.path, partsOut.path, 'realesrgan-x4plus-anime');
+
   // Lamps of a few pixels: xBRZ rounds them, ESRGAN makes rectangles.
   final python = args.contains('--python')
       ? args[args.indexOf('--python') + 1]
@@ -113,6 +146,25 @@ void main(List<String> args) {
         ],
       }),
     );
+  File('build/hd/parts.json').writeAsStringSync(
+    jsonEncode({'parts': parts, 'flags': flags}),
+  );
+  final polished = Process.runSync(python, [
+    'tool/hd_polish_parts.py',
+    src.path,
+    partsOut.path,
+    out.path,
+    'build/hd/parts.json',
+    '$scale',
+  ]);
+  if (polished.exitCode == 0) {
+    stdout.write(polished.stdout);
+  } else {
+    stderr.writeln(
+      'Small parts stay ESRGAN (needs `pip install Pillow numpy`): '
+      '${polished.stderr}',
+    );
+  }
   final small = Process.runSync(python, [
     'tool/hd_small_sprites.py',
     src.path,
@@ -134,6 +186,22 @@ void main(List<String> args) {
   for (final f in out.listSync().whereType<File>()) {
     f.copySync('${hd.path}/${f.uri.pathSegments.last}');
     written++;
+  }
+
+  // The scoreboard's art area is replaced by the clean artwork in
+  // tool/hd_scoreboard_art.webp (sharper than ESRGAN's version).
+  final board = Process.runSync(python, [
+    'tool/hd_scoreboard.py',
+    '${hd.path}/g${data.dat.indexOf('background')}.png',
+    '$scale',
+  ]);
+  if (board.exitCode == 0) {
+    stdout.write(board.stdout);
+  } else {
+    stderr.writeln(
+      'Scoreboard stays ESRGAN (needs `pip install Pillow`): '
+      '${board.stderr}',
+    );
   }
   print('Wrote $written HD bitmaps to ${hd.path}/');
 }

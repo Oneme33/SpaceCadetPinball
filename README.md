@@ -47,6 +47,19 @@ redrawn as smooth ellipses with their own radial colour profile (bright
 core, dark rim), other small lamps use xBRZ (made for pixel art), and the
 ball keeps its own picture, smoothly scaled and cut to an exact circle
 (`tool/hd_small_sprites.py`, needs `pip install xbrz.py Pillow`).
+The table's small parts (bumpers, targets, rollovers, spinner flags, gates,
+kickbacks, slingshots) use the anime model too, and get a new outline from
+the original pixels: the convex hull for parts that are (nearly) convex, a
+smoothed silhouette for the others, and a clean plate on each flag frame
+(`tool/hd_polish_parts.py`, needs `pip install Pillow numpy`). The
+scoreboard's art area is replaced by a clean redrawn version
+(`tool/hd_scoreboard.py`, `tool/hd_scoreboard_art.webp`).
+The ball, the flippers and the plunger are not bitmaps in HD at all: they
+are drawn as shapes (`lib/game/table/hd_parts.dart`), sharp at any zoom and
+moving smoothly with the physics instead of stepping through the original's
+frames. The ball is drawn after the original sprite: grey, a black
+reflection in the upper right, a white glint beside it and a light crescent
+along the lower right.
 The score digits stay classic in both modes. Make the HD set from your installed originals:
 
 ```bash

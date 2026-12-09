@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "space-cadet-web",
+      "runtimeExecutable": "flutter",
+      "runtimeArgs": ["run", "-d", "web-server", "--web-port", "8642"],
+      "port": 8642
+    },
+    {
+      "name": "space-cadet-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["tool/serve_web.py", "build/site", "8125"],
+      "port": 8125
+    }
+  ]
+}
