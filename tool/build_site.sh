@@ -32,6 +32,11 @@ sed -i '' "s#</loc>#</loc>\n    <lastmod>$(date +%F)</lastmod>#" "$OUT/sitemap.x
 ZIP=$(ls -t dist/space-cadet-*.zip 2>/dev/null | head -1)
 if [ -n "$ZIP" ]; then
   unzip -p "$ZIP" '*.apk' > "$OUT/download/space-cadet.apk"
+  # The size in the pages from the start, so the button does not grow later.
+  MB=$(( ($(stat -f%z "$OUT/download/space-cadet.apk") + 500000) / 1000000 ))
+  for page in "$OUT/index.html" "$OUT/android/index.html"; do
+    sed -i '' "s#<small id=\"apk-size\"></small>#<small id=\"apk-size\">$MB MB</small>#" "$page"
+  done
 else
   echo "No APK in dist/ yet: run tool/release_apk.sh for the download." >&2
 fi

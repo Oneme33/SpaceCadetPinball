@@ -39,17 +39,17 @@
   requestAnimationFrame(draw);
 
   // --- Support link, from config.js. -------------------------------------
-  // The guide pages have only the panel at the bottom.
-  var url = (window.SITE && window.SITE.supportUrl) || '';
-  if (url) {
+  // In the page from the start (no jump while loading); config.js can point
+  // it elsewhere, or hide it with an empty supportUrl.
+  var url = window.SITE ? window.SITE.supportUrl || '' : null;
+  if (url !== null) {
     ['support-button', 'support-button-2'].forEach(function (id) {
       var b = document.getElementById(id);
       if (!b) return;
-      b.href = url;
-      b.hidden = false;
+      if (url) b.href = url; else b.hidden = true;
     });
     var panel = document.getElementById('support-panel');
-    if (panel) panel.hidden = false;
+    if (panel && !url) panel.hidden = true;
   }
 
   // --- APK size, if the server tells. ------------------------------------
