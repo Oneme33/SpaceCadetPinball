@@ -134,6 +134,7 @@ main { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; }
   outline: 3px solid var(--metal);
 }
 .start small { color: var(--grey); padding: 0 16px; text-align: center; }
+.support-panel p { max-width: 680px; }
 .note { margin: 14px 0 0; color: var(--grey); font-size: 14px; }
 .hint { margin: 12px 0 0; color: var(--grey); font-size: 14px; }
 
