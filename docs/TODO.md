@@ -20,9 +20,10 @@ dag, bijna twee derde via Bing; 3 klikken op Ko-fi, 0 donaties).
 - [ ] **Mobiel**: geen ingebouwd speelscherm op de homepage (de knop
   bovenin opent het spel), meer ruimte tussen de knoppen.
 - [ ] **Hoofdknop** in Space Cadet-paars; **Android-knop** met een mooier icoon.
-- [ ] **Doneren met iDEAL**: Nederlandse en Belgische bezoekers krijgen een
-  bunq.me-knop (iDEAL gratis, ook Wero en Bancontact), anderen Ko-fi (PayPal
-  en kaart). Wacht op: een testdonatie door iemand anders en de bunq.me-link.
+- [x] **Doneren met iDEAL**: WhyDonate in plaats van Ko-fi, voor iedereen
+  (iDEAL, Bancontact, kaart, PayPal; uitbetaling op de privérekening):
+  whydonate.com/fundraising/space-cadet-pinball. Stripe en bunq vielen af
+  (VOF-gegevens van alle vennoten, of een extra bankrekening).
 - [x] Bing Webmaster Tools aangemeld.
 
 ## Daarna

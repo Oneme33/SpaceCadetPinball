@@ -802,9 +802,11 @@ class SpaceCadetGame extends FlameGame with KeyboardEvents {
   Future<void> openSupport(String place) async {
     settings.supportFollowed = true;
     countVisitEvent('support-$place');
-    final url = Support.urlFor(PlatformDispatcher.instance.locale);
     try {
-      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+      await launchUrl(
+        Uri.parse(Support.url),
+        mode: LaunchMode.externalApplication,
+      );
     } on Object {
       // No browser to open it in: nothing to do.
     }
