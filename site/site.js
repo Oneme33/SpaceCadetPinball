@@ -39,21 +39,27 @@
   requestAnimationFrame(draw);
 
   // --- Support link, from config.js. -------------------------------------
+  // The guide pages have only the panel at the bottom.
   var url = (window.SITE && window.SITE.supportUrl) || '';
   if (url) {
     ['support-button', 'support-button-2'].forEach(function (id) {
       var b = document.getElementById(id);
+      if (!b) return;
       b.href = url;
       b.hidden = false;
     });
-    document.getElementById('support-panel').hidden = false;
+    var panel = document.getElementById('support-panel');
+    if (panel) panel.hidden = false;
   }
 
   // --- APK size, if the server tells. ------------------------------------
-  fetch('download/space-cadet.apk', { method: 'HEAD' }).then(function (r) {
-    var n = +r.headers.get('content-length');
-    if (r.ok && n) document.getElementById('apk-size').textContent = Math.round(n / 1e6) + ' MB';
-  }).catch(function () {});
+  var size = document.getElementById('apk-size');
+  if (size) {
+    fetch('/download/space-cadet.apk', { method: 'HEAD' }).then(function (r) {
+      var n = +r.headers.get('content-length');
+      if (r.ok && n) size.textContent = Math.round(n / 1e6) + ' MB';
+    }).catch(function () {});
+  }
 
   // --- The game, loaded only when asked for (it is some 20 MB). ----------
   function launch() {
@@ -67,7 +73,9 @@
     screen.appendChild(f);
     f.focus();
   }
-  document.getElementById('start').addEventListener('click', launch);
+  var start = document.getElementById('start');
+  if (!start) return;
+  start.addEventListener('click', launch);
   document.getElementById('play-button').addEventListener('click', function (e) {
     // On phones the full-screen version plays best.
     if (matchMedia('(max-width: 720px)').matches) {

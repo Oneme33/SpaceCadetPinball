@@ -18,6 +18,13 @@ flutter build web --release --no-web-resources-cdn --base-href /play/
 cp -R build/web "$OUT/play"
 cp site/*.html site/*.css site/*.js site/*.txt site/*.xml site/*.png "$OUT/"
 cp -R site/stats "$OUT/stats"
+# The guide pages, each in its own folder (/how-to-play/ and so on).
+for page in site/*/index.html; do
+  dir=$(dirname "$page")
+  [ "$dir" = site/stats ] && continue
+  mkdir -p "$OUT/${dir#site/}"
+  cp "$page" "$OUT/${dir#site/}/"
+done
 cp web/icons/Icon-512.png "$OUT/icon.png"
 ZIP=$(ls -t dist/space-cadet-*.zip 2>/dev/null | head -1)
 if [ -n "$ZIP" ]; then

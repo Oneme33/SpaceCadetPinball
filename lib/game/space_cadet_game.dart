@@ -22,6 +22,7 @@ import 'feedback/haptic_manager.dart';
 import 'game_state.dart';
 import 'graphics.dart';
 import 'settings.dart';
+import 'stats/visit_stats.dart';
 import 'gameplay/game_timers.dart';
 import 'gameplay/nudge.dart';
 import 'input/input_bindings.dart';
@@ -537,6 +538,7 @@ class SpaceCadetGame extends FlameGame with KeyboardEvents {
     _musicStarted = true;
     audio.playMusic();
     rules.t.message(MC.newGame, 1);
+    countVisitEvent('game-start');
   }
 
   void _onTableEvent(TableEvent e) {
@@ -775,6 +777,8 @@ class SpaceCadetGame extends FlameGame with KeyboardEvents {
     _overlay(pauseOverlay, to == GamePhase.paused);
     _overlay(attractOverlay, to == GamePhase.attract);
     _overlay(gameOverOverlay, to == GamePhase.gameOver);
+    // A game played to the end, for the site's counts.
+    if (to == GamePhase.gameOver) countVisitEvent('game-over');
     if (from == GamePhase.paused) physics.resetClock();
   }
 

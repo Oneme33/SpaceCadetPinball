@@ -64,8 +64,12 @@ a { color: var(--lavender); }
 .button:hover { background: #10142e; }
 .button:active { transform: translateY(1px); }
 .button small { color: var(--grey); font-weight: 400; }
-.button.primary { color: #fff; background: linear-gradient(#2b3fb0, #1a2570); }
-.button.primary:hover { background: linear-gradient(#3550d0, #1f2d86); }
+/* The main action in the logo's violet. */
+.button.primary { color: #fff; background: linear-gradient(#8f72e8, var(--violet) 45%, #45309a); }
+.button.primary:hover { background: linear-gradient(#a184f0, #8466de 45%, #5139ac); }
+/* Icons in buttons: solid shapes at the size of the text. */
+.button .i { width: 1.2em; height: 1.2em; margin: 0 .45em -.22em 0; fill: currentColor; }
+.button .i.android { fill: #3ddc84; width: 1.35em; height: 1.35em; margin-bottom: -.28em; }
 .button.support { color: #ffd3d3; }
 
 main { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; }
@@ -99,7 +103,7 @@ main { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; }
 }
 .start span {
   font-size: clamp(20px, 4vw, 30px); font-weight: 800; font-style: italic;
-  padding: 12px 26px; background: linear-gradient(#2b3fb0, #1a2570);
+  padding: 12px 26px; background: linear-gradient(#8f72e8, var(--violet) 45%, #45309a);
   border: 3px solid; border-color: var(--metal-dark) var(--metal-light) var(--metal-light) var(--metal-dark);
   outline: 3px solid var(--metal);
 }
@@ -120,6 +124,47 @@ footer {
 }
 footer p { margin: 6px 0; }
 
+/* Links to the guide pages. */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 28px 0; }
+.card {
+  display: block; padding: 20px; text-decoration: none; color: #d8d4ee;
+  background: rgba(0, 0, 0, .78);
+  border: 3px solid;
+  border-color: var(--metal-light) var(--metal-dark) var(--metal-dark) var(--metal-light);
+  outline: 4px solid var(--metal);
+  transition: background .15s;
+}
+.card:hover { background: #10142e; }
+.card h2 { margin: 0 0 8px; color: var(--red); text-transform: uppercase; letter-spacing: 2px; font-size: 16px; }
+.card h2::after { content: " →"; color: var(--lavender); }
+.card p { margin: 0; }
+
+/* The guide pages: a smaller header with the logo as the way home. */
+.small-hero { padding: 32px 16px 8px; }
+.home { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.home .icon { box-shadow: 0 0 24px #7a5cd655; }
+.home .logo { margin: 0; text-align: left; }
+.home .logo .small { font-size: 15px; margin-bottom: 2px; }
+.home .logo .big { font-size: 30px; }
+.page-title { margin: 26px 0 22px; font-size: clamp(30px, 6vw, 44px); font-weight: 800; }
+.panel h2 + p, .panel p { color: #d8d4ee; }
+.panel div h2 ~ h2 { margin-top: 22px; }
+.points { width: 100%; border-collapse: collapse; color: #d8d4ee; }
+.points th { text-align: left; color: var(--grey); font-weight: 600; padding: 6px 0; border-bottom: 2px solid var(--metal-dark); }
+.points td { padding: 6px 0; border-bottom: 1px solid #222; }
+.points td:last-child, .points th:last-child { text-align: right; color: var(--blue); font-weight: 600; }
+.ranks { margin: 0; padding-left: 26px; color: #d8d4ee; columns: 2; }
+.ranks li { margin: 4px 0; }
+
+@media (max-width: 720px) {
+  .cards { grid-template-columns: 1fr; gap: 24px; }
+  /* Phones play full screen from the button at the top. */
+  #play { display: none; }
+  /* Buttons stacked, with room between their metal frames. */
+  .actions { flex-direction: column; align-items: stretch; gap: 22px; max-width: 340px; margin: 0 auto; }
+  .actions .button { text-align: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .button { transition: none; }
+  .button, .card { transition: none; }
 }

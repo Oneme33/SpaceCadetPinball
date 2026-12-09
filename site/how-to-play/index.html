@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Play Space Cadet Pinball – Controls and Scoring</title>
+  <meta name="description" content="How to play 3D Pinball Space Cadet: the keyboard and touch controls, launching the ball, bumping the table without tilting, and what every part of the table scores.">
+  <link rel="canonical" href="https://space-cadet.nl/how-to-play/">
+  <meta name="theme-color" content="#06041a">
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Space Cadet Pinball">
+  <meta property="og:title" content="How to Play Space Cadet Pinball – Controls and Scoring">
+  <meta property="og:description" content="How to play 3D Pinball Space Cadet: the keyboard and touch controls, launching the ball, bumping the table without tilting, and what every part of the table scores.">
+  <meta property="og:url" content="https://space-cadet.nl/how-to-play/">
+  <meta property="og:image" content="https://space-cadet.nl/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Space Cadet Pinball", "item": "https://space-cadet.nl/" },
+      { "@type": "ListItem", "position": 2, "name": "How to play", "item": "https://space-cadet.nl/how-to-play/" }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="hero small-hero">
+    <a class="home" href="/"><img class="icon" src="/icon.png" alt="" width="56" height="56"><span class="logo"><span class="small">3D Pinball</span><span class="big">Space Cadet</span></span></a>
+    <h1 class="page-title">How to play</h1>
+    <nav class="actions">
+      <a class="button primary" href="/play/" data-count="play-from-how-to-play"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play in your browser</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel two">
+      <div>
+        <h2>On a keyboard</h2>
+        <ul class="ticks">
+          <li><strong>Flippers:</strong> Z and / (or the Shift keys, or the arrow keys).</li>
+          <li><strong>Plunger:</strong> hold Space and release to launch. The longer you pull, the harder the shot.</li>
+          <li><strong>Bump the table:</strong> X, . and ↑. Bump too often and the table tilts and the ball is lost.</li>
+          <li><strong>Menu:</strong> Esc or P pauses and opens the menu, with a full guide.</li>
+          <li><strong>New game:</strong> F2.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>On a phone</h2>
+        <ul class="ticks">
+          <li><strong>Flippers:</strong> tap the left or right half of the screen.</li>
+          <li><strong>Plunger:</strong> hold the right half while the ball waits in the lane, and let go to launch.</li>
+          <li><strong>Menu:</strong> the menu button at the top. Under <em>Zoom</em> you choose how much of the table you see.</li>
+          <li>The table fills the screen and the view follows the ball.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Launching</h2>
+      <p>Shoot the ball through the lit launch lane for a <strong>Skill Shot</strong>, worth up to 75,000.
+        Right after a launch the <strong>Re-Deploy</strong> light is on: lose the ball then and you get it back.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Points at a glance</h2>
+      <p>From the original's scoring tables. Everything counts times the field multiplier, and the smallest award is 500,
+        so a score never ends below the hundreds.</p>
+      <table class="points">
+        <thead><tr><th>Part of the table</th><th>Points</th></tr></thead>
+        <tbody>
+          <tr><td>Bumpers</td><td>500 – 2,000</td></tr>
+          <tr><td>Upper bumpers</td><td>1,500 – 4,500</td></tr>
+          <tr><td>Slingshots, launch lanes</td><td>500</td></tr>
+          <tr><td>Re-entry lanes</td><td>2,000</td></tr>
+          <tr><td>Return lanes</td><td>5,000 / 25,000</td></tr>
+          <tr><td>Bonus lane, space warp</td><td>10,000</td></tr>
+          <tr><td>Outlanes</td><td>20,000</td></tr>
+          <tr><td>Fuel, hazard and wormhole spots</td><td>750</td></tr>
+          <tr><td>Mission targets</td><td>1,000</td></tr>
+          <tr><td>Booster targets</td><td>500 / 5,000</td></tr>
+          <tr><td>Multiplier targets</td><td>500 / 1,500</td></tr>
+          <tr><td>Medal targets</td><td>1,500 – 50,000</td></tr>
+          <tr><td>Flags</td><td>500 / 2,500</td></tr>
+          <tr><td>Launch ramp</td><td>5,000</td></tr>
+          <tr><td>Wormholes</td><td>2,500 – 7,500</td></tr>
+          <tr><td>Deployment chute</td><td>7,500 – 75,000</td></tr>
+          <tr><td>Black hole</td><td>20,000</td></tr>
+          <tr><td>Gravity well</td><td>50,000</td></tr>
+          <tr><td>Hyperspace</td><td>10,000 – 150,000</td></tr>
+          <tr><td>Skill shot</td><td>up to 75,000</td></tr>
+          <tr><td>Missions</td><td>tens of thousands to millions</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Easy mode</h2>
+      <p>Switch <em>Mode</em> to <em>Easy</em> in the menu for longer flippers, a centre post that stays up between them
+        and kickbacks that never close. The ball can then only drain through an outlane, and rarely does.
+        Easy games keep their own high scores.</p>
+      <p>Ready? <a href="/missions/">Read about the missions and ranks</a>, or <a href="/play/">start playing</a>.</p>
+    </section>
+
+    <section class="panel" id="support-panel" hidden>
+      <h2>Support</h2>
+      <p>Enjoying it? This is a free hobby project. A small contribution keeps it going.</p>
+      <p><a class="button support" href="#" id="support-button-2" target="_blank" rel="noopener" data-count="support-how-to-play">♥ Support the project</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="/">Home</a> · <a href="/how-to-play/">How to play</a> · <a href="/missions/">Missions and ranks</a> · <a href="/android/">Android app</a> · <a href="/play/">Play</a></p>
+    <p>A fan-made recreation, not affiliated with or endorsed by Microsoft.
+      3D Pinball for Windows – Space Cadet © Microsoft and Cinematronics.</p>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script src="/site.js"></script>
+  <script src="/stats/visits.js" defer></script>
+</body>
+</html>
