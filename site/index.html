@@ -39,26 +39,6 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
   }
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "Is Space Cadet Pinball free?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can play it free in your browser or install the free Android app." } },
-      { "@type": "Question", "name": "Does it play like the Windows original?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes: the table, the rules and every mission come from the original, and the physics are measured against the original game." } },
-      { "@type": "Question", "name": "How do I install it on Android?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Download the app from this page, open the file and allow your browser to install apps. If Play Protect asks, choose Install anyway: the app does not come from the Play Store." } },
-      { "@type": "Question", "name": "Can I change the graphics?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose the classic pixels of the original or sharp HD graphics in the menu, under Graphics." } },
-      { "@type": "Question", "name": "Is there an easy mode?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes, with longer flippers, a centre post that stays up and kickbacks that never close, for a relaxed game. It keeps its own high scores." } },
-      { "@type": "Question", "name": "Can I play on my phone in the browser?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. On a phone the table fills the screen and the view follows the ball; tap the left or right half of the screen for the flippers." } }
-    ]
-  }
-  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -69,6 +49,7 @@
     <a href="/how-to-play/">How to play</a>
     <a href="/missions/">Missions</a>
     <a href="/android/">Android</a>
+    <a href="/faq/">Q&amp;A</a>
     <a href="/play/" class="go">Play</a>
   </nav>
 
@@ -125,26 +106,9 @@
         <p>From Cadet to Fleet Admiral: picking missions, fuel, hyperspace, the field multiplier and multiball.</p></a>
       <a class="card" href="/android/"><h2>Android app</h2>
         <p>Download and install the free app, and what to do when Play Protect asks.</p></a>
+      <a class="card" href="/faq/"><h2>Q&amp;A</h2>
+        <p>Free? Like the original? On Windows 11, Mac or a phone? HD graphics and easy mode? The answers.</p></a>
     </nav>
-
-    <section class="panel">
-      <h2>Questions</h2>
-      <dl class="faq">
-        <dt>Is it free?</dt>
-        <dd>Yes. Play in your browser, or install the free Android app.</dd>
-        <dt>Does it play like the Windows original?</dt>
-        <dd>Yes: the table, the rules and every mission come from the original, and the physics are measured against the original game.</dd>
-        <dt>Can I play on my phone in the browser?</dt>
-        <dd>Yes. The table fills the screen and the view follows the ball. The Android app also works offline.</dd>
-        <dt>How do I install it on Android?</dt>
-        <dd>Download the app from this page, open the file and allow your browser to install apps.
-          If Play Protect asks, choose <em>Install anyway</em>. <a href="/android/">Step by step</a>.</dd>
-        <dt>Can I change the graphics?</dt>
-        <dd>Yes. Choose the classic pixels of the original or sharp HD graphics in the menu, under <em>Graphics</em>.</dd>
-        <dt>Is there an easy mode?</dt>
-        <dd>Yes, with longer flippers, a centre post that stays up and kickbacks that never close — for a relaxed game. It keeps its own high scores.</dd>
-      </dl>
-    </section>
 
     <section class="panel" id="support-panel" hidden>
       <h2>Support</h2>
@@ -156,7 +120,7 @@
   <footer>
     <p>A fan-made recreation, not affiliated with or endorsed by Microsoft.
       3D Pinball for Windows – Space Cadet © Microsoft and Cinematronics.</p>
-    <p><a href="/how-to-play/">How to play</a> · <a href="/missions/">Missions and ranks</a> · <a href="/android/">Android app</a></p>
+    <p><a href="/how-to-play/">How to play</a> · <a href="/missions/">Missions and ranks</a> · <a href="/android/">Android app</a> · <a href="/faq/">Q&amp;A</a> · <a href="/play/">Play</a></p>
     <p>Built with Flutter, Flame and Box2D. Rules and physics after the
       <a href="https://github.com/k4zmu2a/SpaceCadetPinball">SpaceCadetPinball</a> decompilation (MIT).
       Music played with <a href="https://github.com/schellingb/TinySoundFont">TinySoundFont</a> and

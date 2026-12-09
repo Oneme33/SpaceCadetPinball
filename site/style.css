@@ -43,12 +43,14 @@ a { color: var(--lavender); }
 .topnav .homelink { display: flex; align-items: center; padding: 3px 8px; }
 .topnav .homelink img { display: block; border-radius: 22%; image-rendering: pixelated; }
 .topnav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px 0 var(--red); }
+/* The icon is the way home, not a tab: no marker under it. */
+.topnav .homelink[aria-current="page"] { box-shadow: none; }
 .topnav a.go { color: #fff; background: linear-gradient(#8f72e8, var(--violet) 45%, #45309a); }
 .topnav a.go:hover { background: linear-gradient(#a184f0, #8466de 45%, #5139ac); }
 @media (max-width: 420px) {
   .topnav { gap: 4px 2px; padding: 8px 6px; }
-  .topnav a { padding: 6px 8px; font-size: 14px; }
-  .topnav .homelink { padding: 3px 6px; }
+  .topnav a { padding: 6px 6px; font-size: 13.5px; }
+  .topnav .homelink { padding: 3px 4px; }
 }
 
 .hero {
@@ -140,7 +142,8 @@ main { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; }
 .ticks li::marker { content: "✦  "; color: var(--blue); }
 
 .faq { margin: 0; color: #d8d4ee; }
-.faq dt { margin-top: 12px; font-weight: 700; color: var(--white); }
+.faq dt:first-child { margin-top: 0; }
+.faq dt { margin-top: 14px; font-weight: 700; color: var(--white); }
 .faq dd { margin: 4px 0 0; }
 
 footer {
@@ -150,7 +153,7 @@ footer {
 footer p { margin: 6px 0; }
 
 /* Links to the guide pages. */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin: 28px 0; }
 .card {
   display: block; padding: 20px; text-decoration: none; color: #d8d4ee;
   background: rgba(0, 0, 0, .78);
