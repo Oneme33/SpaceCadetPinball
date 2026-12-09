@@ -107,13 +107,21 @@ class _SplashScreenState extends State<SplashScreen>
   }
 }
 
-/// "3D Pinball" over "Space Cadet", in the logo's lavender with a dark
-/// violet outline.
+/// "3D Pinball" over "Space Cadet" with a dark violet outline, in the two
+/// colours of the original logo: lavender, and a deeper blue violet on top.
 class _Title extends StatelessWidget {
   const _Title();
 
-  static const _lavender = Color(0xFFB8A4F0);
-  static const _violet = Color(0xFF7A5CD6);
+  static const _spaceCadet = [
+    Color(0xFFE4D4FC),
+    Color(0xFFC4A4EC),
+    Color(0xFF9C78BC),
+  ];
+  static const _pinball = [
+    Color(0xFFA888FF),
+    Color(0xFF8C68FC),
+    Color(0xFF5840AC),
+  ];
   static const _outline = Color(0xFF2A1B5C);
 
   /// The outline is a ring of hard shadows, not a stroke: phone fonts
@@ -123,7 +131,12 @@ class _Title extends StatelessWidget {
   /// Both layers get room around the text: italic letters reach outside
   /// their box (the tail of the "p", the end of the "t"), and the gradient
   /// only covers the box, so those parts would stay white.
-  Widget _outlined(String text, double size, {double spacing = 0}) {
+  Widget _outlined(
+    String text,
+    double size,
+    List<Color> colors, {
+    double spacing = 0,
+  }) {
     final style = TextStyle(
       fontSize: size,
       fontWeight: FontWeight.w900,
@@ -162,10 +175,11 @@ class _Title extends StatelessWidget {
           ),
         ),
         ShaderMask(
-          shaderCallback: (r) => const LinearGradient(
+          shaderCallback: (r) => LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFE6DCFF), _lavender, _violet],
+            colors: colors,
+            stops: const [0, 0.45, 1],
           ).createShader(r),
           child: Padding(
             padding: room,
@@ -191,8 +205,8 @@ class _Title extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _outlined('3D Pinball', big * 0.45, spacing: 1),
-          _outlined('Space Cadet', big),
+          _outlined('3D Pinball', big * 0.45, _pinball, spacing: 1),
+          _outlined('Space Cadet', big, _spaceCadet),
         ],
       ),
     );

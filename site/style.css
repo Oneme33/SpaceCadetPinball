@@ -42,10 +42,14 @@ a { color: var(--lavender); }
 .topnav a:hover { background: #10142e; color: #fff; }
 .topnav .homelink { display: flex; align-items: center; padding: 3px 8px; }
 .topnav .homelink img { display: block; border-radius: 22%; image-rendering: pixelated; }
-.topnav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px 0 var(--red); }
+/* The page you are on: a red line under the word only. */
+.topnav a[aria-current="page"] {
+  color: #fff; text-decoration: underline; text-decoration-color: var(--red);
+  text-decoration-thickness: 3px; text-underline-offset: 7px;
+}
 /* The icon is the way home, not a tab: no marker under it. */
-.topnav .homelink[aria-current="page"] { box-shadow: none; }
-.topnav a.go { color: #fff; background: linear-gradient(#8f72e8, var(--violet) 45%, #45309a); }
+.topnav .homelink[aria-current="page"] { text-decoration: none; }
+.topnav a.go { margin-left: 8px; color: #fff; background: linear-gradient(#8f72e8, var(--violet) 45%, #45309a); }
 .topnav a.go:hover { background: linear-gradient(#a184f0, #8466de 45%, #5139ac); }
 @media (max-width: 420px) {
   .topnav { gap: 4px 2px; padding: 8px 6px; }
@@ -61,7 +65,9 @@ a { color: var(--lavender); }
 .logo { margin: 18px 0 10px; font-style: italic; font-weight: 900; line-height: 1; }
 .logo span {
   display: block;
-  background: linear-gradient(#e6dcff, var(--lavender), var(--violet));
+  /* The two colours of the original logo: lavender "Space Cadet",
+     a deeper blue violet "3D Pinball". */
+  background: linear-gradient(#e4d4fc, #c4a4ec 45%, #9c78bc);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
   /* An outline that follows only the outer edge (a text stroke draws the
@@ -69,6 +75,7 @@ a { color: var(--lavender); }
   filter: drop-shadow(1px 0 0 var(--outline)) drop-shadow(-1px 0 0 var(--outline))
           drop-shadow(0 1px 0 var(--outline)) drop-shadow(0 -1px 0 var(--outline));
 }
+.logo .small { background-image: linear-gradient(#a888ff, #8c68fc 40%, #5840ac); }
 .logo .small { font-size: clamp(22px, 5vw, 34px); letter-spacing: 1px; margin-bottom: 6px; }
 .logo .big { font-size: clamp(48px, 12vw, 92px); }
 .tagline { max-width: 560px; margin: 14px auto 28px; color: #c9c4e6; }
