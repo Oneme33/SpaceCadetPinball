@@ -96,3 +96,38 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   matchMedia('(max-width: 720px)').addEventListener('change', function () { set(false); });
 })();
+
+// On phones the info panels fold away under their heading.
+(function () {
+  var folds = document.querySelectorAll('.fold');
+  if (!folds.length) return;
+  var phone = matchMedia('(max-width: 720px)');
+  folds.forEach(function (f) {
+    var h = f.querySelector('h2');
+    h.addEventListener('click', function () {
+      if (!phone.matches) return;
+      var closed = f.classList.toggle('closed');
+      h.setAttribute('aria-expanded', closed ? 'false' : 'true');
+    });
+    h.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.click(); }
+    });
+  });
+  function apply() {
+    folds.forEach(function (f) {
+      var h = f.querySelector('h2');
+      f.classList.toggle('closed', phone.matches);
+      if (phone.matches) {
+        h.setAttribute('role', 'button'); h.tabIndex = 0; h.setAttribute('aria-expanded', 'false');
+      } else {
+        h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded');
+      }
+    });
+  }
+  apply();
+  // Turn only from now on, not while the page sets them closed.
+  requestAnimationFrame(function () {
+    folds.forEach(function (f) { f.classList.add('ready'); });
+  });
+  phone.addEventListener('change', apply);
+})();
