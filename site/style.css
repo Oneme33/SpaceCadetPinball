@@ -31,7 +31,19 @@ a { color: var(--lavender); }
 .topnav {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px;
   padding: 10px 12px;
-  background: rgba(0, 0, 0, .7);
+  /* Solid black with a few stars of the game's colours, so the page never
+     shows through when it scrolls under the bar. */
+  background-color: #000;
+  background-image:
+    radial-gradient(1px 1px at 7% 30%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 18% 75%, #9fb4ff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 29% 20%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 41% 62%, #6e86e8 99%, transparent),
+    radial-gradient(1px 1px at 52% 15%, #9fb4ff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 63% 80%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 74% 35%, #6e86e8 99%, transparent),
+    radial-gradient(1px 1px at 86% 70%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 95% 22%, #9fb4ff 99%, transparent);
   border-bottom: 3px solid var(--metal-dark);
   box-shadow: 0 1px 0 var(--metal);
 }
