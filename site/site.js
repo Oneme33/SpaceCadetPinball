@@ -76,11 +76,4 @@
   var start = document.getElementById('start');
   if (!start) return;
   start.addEventListener('click', launch);
-  document.getElementById('play-button').addEventListener('click', function (e) {
-    // On phones the full-screen version plays best.
-    if (matchMedia('(max-width: 720px)').matches) {
-      e.preventDefault();
-      location.href = 'play/';
-    }
-  });
 })();
