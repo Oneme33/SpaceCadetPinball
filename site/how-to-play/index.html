@@ -31,6 +31,14 @@
 <body>
   <canvas id="stars" aria-hidden="true"></canvas>
 
+  <nav class="topnav" aria-label="Main">
+    <a href="/" class="homelink" aria-label="Home"><img src="/icon.png" alt="" width="24" height="24"></a>
+    <a href="/how-to-play/" aria-current="page">How to play</a>
+    <a href="/missions/">Missions</a>
+    <a href="/android/">Android</a>
+    <a href="/play/" class="go">Play</a>
+  </nav>
+
   <header class="hero small-hero">
     <a class="home" href="/"><img class="icon" src="/icon.png" alt="" width="56" height="56"><span class="logo"><span class="small">3D Pinball</span><span class="big">Space Cadet</span></span></a>
     <h1 class="page-title">How to play</h1>
@@ -127,7 +135,7 @@
   </main>
 
   <footer>
-    <p><a href="/">Home</a> · <a href="/how-to-play/">How to play</a> · <a href="/missions/">Missions and ranks</a> · <a href="/android/">Android app</a> · <a href="/play/">Play</a></p>
+    <p><a href="/" class="homelink" aria-label="Home"><img src="/icon.png" alt="" width="24" height="24"></a> · <a href="/how-to-play/">How to play</a> · <a href="/missions/">Missions and ranks</a> · <a href="/android/">Android app</a> · <a href="/play/">Play</a></p>
     <p>A fan-made recreation, not affiliated with or endorsed by Microsoft.
       3D Pinball for Windows – Space Cadet © Microsoft and Cinematronics.</p>
   </footer>
