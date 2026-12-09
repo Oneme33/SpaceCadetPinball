@@ -35,7 +35,8 @@ class _SpaceCadetAppState extends State<SpaceCadetApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '3D Pinball — Space Cadet',
+      // The web page title too (Flutter sets it): the same as in index.html.
+      title: 'Play Space Cadet Pinball Online – Free 3D Pinball',
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark(),
       home: Scaffold(
