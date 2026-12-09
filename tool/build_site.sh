@@ -26,6 +26,9 @@ for page in site/*/index.html; do
   cp "$page" "$OUT/${dir#site/}/"
 done
 cp web/icons/Icon-512.png "$OUT/icon.png"
+# The date of this build as the sitemap's lastmod, so search engines see the
+# pages changed (every page is rebuilt and deployed together).
+sed -i '' "s#</loc>#</loc>\n    <lastmod>$(date +%F)</lastmod>#" "$OUT/sitemap.xml"
 ZIP=$(ls -t dist/space-cadet-*.zip 2>/dev/null | head -1)
 if [ -n "$ZIP" ]; then
   unzip -p "$ZIP" '*.apk' > "$OUT/download/space-cadet.apk"

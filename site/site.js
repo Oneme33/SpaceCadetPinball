@@ -77,3 +77,22 @@
   if (!start) return;
   start.addEventListener('click', launch);
 })();
+
+// The phone menu: the button opens it, a link, Esc or the button closes it.
+(function () {
+  var nav = document.querySelector('.topnav');
+  var toggle = nav && nav.querySelector('.menu-toggle');
+  if (!toggle) return;
+  function set(open) {
+    nav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+  }
+  toggle.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+  nav.querySelectorAll('.links a').forEach(function (a) {
+    a.addEventListener('click', function () { set(false); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  matchMedia('(max-width: 720px)').addEventListener('change', function () { set(false); });
+})();
