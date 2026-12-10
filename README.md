@@ -111,11 +111,20 @@ with `tool/deploy_site.sh` (builds and rsyncs to
 
 ## Visit counts
 
-The landing page counts visits without cookies and without anything that identifies a reader: `site/stats/visits.js` sends the path, whether the page opens a visit, the site it came from (host only), the device class, and clicks on buttons marked `data-count` (`play-button`, `play-start`, `play-fullscreen`, `apk-download`) and on links that leave the site (the support button). `site/stats/hit.php` adds one to a counter for that day in its own MySQL database (`space_cadet_stats`); no IP address, browser string or identifier is stored. "Do not track", "global privacy control", automated browsers and local development switch it off.
+The site and the web game count visits with SiteStats, the shared counter of all sites on the server (its own project, `SiteStats`, served as `/stats/` on every site). The pages only load it with `<script src="/stats/visits.js" defer>`. It sets no cookies, stores nothing on the reader's device and keeps no IP address. Unique visitors come from a hash with a secret that changes every day, deleted after that day.
 
-The overview is `https://space-cadet.nl/stats/dashboard.php` (any user name, the password chosen at setup). `tool/build_site.sh` puts `stats/` in the site, so the normal deploy carries it; the database settings live outside the web root (`/var/www/space-cadet.nl/stats/config.php`), where `rsync --delete` never reaches. One-off server setup, shared with Film Atlas: copy `tool/server/setup-stats.sh` and `stats-schema.sql` to `~/stats-setup/` and run `sudo bash ~/stats-setup/setup-stats.sh space-cadet.nl`; it tests the whole chain itself.
+What it counts:
 
-Not counted: the game itself (`/play/`, the Flutter build) is not a page with the counter, so only the landing page's buttons tell how often it is started. On phones "Play in your browser" leaves the page at once; in WebKit (iPhone) that one count is sometimes dropped when the page leaves (seen in about half of Playwright WebKit runs, never in Chromium), so treat that number as a floor.
+- **Page views**, including `/play/` (`web/index.html` loads the script too), with their reading time.
+- **Clicks on buttons marked `data-count`**: `play-button`, `play-start`, `play-fullscreen`, `apk-download`, `support-*` and `play-from-*`.
+- **What the game reports through `window.visits`** (`lib/game/stats/`): `game-start`, `game-over` and the support clicks in the game.
+- **Clicks on links that leave the site.**
+
+"Do not track", "global privacy control", automated browsers and local development switch it off. The labels for these action names live in SiteStats' `sites.php`.
+
+The dashboard is `https://space-cadet.nl/stats/`, with any user name and the SiteStats password. Nothing about it is deployed with this site.
+
+Phones leave the page at once on "Play in your browser". In WebKit (iPhone) that one count is sometimes dropped when the page leaves; it was seen in about half of the Playwright WebKit runs and never in Chromium. Treat that number as a floor.
 
 ## Pause menu and settings
 

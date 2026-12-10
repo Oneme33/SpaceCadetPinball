@@ -2,7 +2,6 @@
 # Puts the website together in build/site/ (git-ignored: the game in it
 # carries the original files):
 #   index.html …   the landing page, from site/
-#   stats/         the visit counter (hit.php, dashboard.php, visits.js)
 #   play/          the web build of the game
 #   download/      the newest APK from dist/
 #
@@ -17,11 +16,9 @@ mkdir -p "$OUT/download"
 flutter build web --release --no-web-resources-cdn --base-href /play/
 cp -R build/web "$OUT/play"
 cp site/*.html site/*.css site/*.js site/*.txt site/*.xml site/*.png "$OUT/"
-cp -R site/stats "$OUT/stats"
 # The guide pages, each in its own folder (/how-to-play/ and so on).
 for page in site/*/index.html; do
   dir=$(dirname "$page")
-  [ "$dir" = site/stats ] && continue
   mkdir -p "$OUT/${dir#site/}"
   cp "$page" "$OUT/${dir#site/}/"
 done
