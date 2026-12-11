@@ -12,8 +12,9 @@
 //
 // The lamps and the ball are done by tool/hd_small_sprites.py instead:
 // ESRGAN turns a lamp of a few pixels into a rectangle and the small balls
-// square. Round lamps are redrawn round, other lamps go through xBRZ, the
-// ball keeps its own picture, smoothly scaled and cut to a circle.
+// square. Round lamps are redrawn round, the mission arrows as clean
+// arrows, other lamps go through xBRZ, the ball keeps its own picture,
+// smoothly scaled and cut to a circle.
 //
 // Real-ESRGAN: https://github.com/xinntao/Real-ESRGAN (release v0.2.5.0,
 // realesrgan-ncnn-vulkan for your platform). The models folder must sit
@@ -35,6 +36,9 @@ const scale = 4;
 
 /// Groups drawn as cartoons rather than rendered 3D: the scoreboard.
 const animeGroups = ['background'];
+
+/// The mission arrows' lights: lite300 to lite322.
+final _missionArrow = RegExp(r'^lite3([01][0-9]|2[0-2])$');
 
 void main(List<String> args) {
   final i = args.indexOf('--esrgan');
@@ -143,6 +147,15 @@ void main(List<String> args) {
         'balls': [
           for (var i = 0; i < data.ballSprites.length; i++)
             data.stateGroup(data.ballGroup, i),
+        ],
+        // The mission arrows (lite300–lite322): dithered pixels that no
+        // upscaler makes crisp, so they are redrawn as clean arrows.
+        'arrows': [
+          for (final c in data.components)
+            if (c.type == ComponentType.light &&
+                _missionArrow.hasMatch(c.name ?? ''))
+              for (var i = 0; i < c.states.length; i++)
+                data.stateGroup(c.group, i),
         ],
       }),
     );

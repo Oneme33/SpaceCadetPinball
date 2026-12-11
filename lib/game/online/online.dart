@@ -15,8 +15,11 @@ class Online {
 
   /// The web game is served by the site itself (space-cadet.nl/play/), the
   /// app talks to the live site.
-  static Uri _site(String path) =>
-      kIsWeb ? Uri.base.resolve(path) : Uri.https('space-cadet.nl', path);
+  /// [path] may carry a query (`/api/scores.php?mode=easy`): resolved, not
+  /// passed to Uri.https, which would escape the `?`.
+  @visibleForTesting
+  static Uri site(String path) =>
+      (kIsWeb ? Uri.base : Uri.https('space-cadet.nl')).resolve(path);
 
   static String get platform => kIsWeb ? 'web' : 'android';
 
@@ -24,7 +27,7 @@ class Online {
   static Future<ScoreBoards?> boards({required bool easy}) async {
     try {
       final response = await http
-          .get(_site('/api/scores.php?mode=${easy ? 'easy' : 'normal'}'))
+          .get(site('/api/scores.php?mode=${easy ? 'easy' : 'normal'}'))
           .timeout(_timeout);
       if (response.statusCode != 200) return null;
       return ScoreBoards.fromJson(
@@ -45,7 +48,7 @@ class Online {
     try {
       final response = await http
           .post(
-            _site('/api/scores.php'),
+            site('/api/scores.php'),
             headers: const {'Content-Type': 'application/json'},
             body: jsonEncode({
               'mode': easy ? 'easy' : 'normal',
@@ -75,7 +78,7 @@ class Online {
     try {
       final response = await http
           .post(
-            _site('/stats/message.php'),
+            site('/stats/message.php'),
             headers: const {'Content-Type': 'application/json'},
             body: jsonEncode({
               'm': text,

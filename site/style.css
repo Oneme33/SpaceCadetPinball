@@ -128,7 +128,6 @@ a { color: var(--lavender); }
 
   .button .long { display: none; }
   .button .short { display: inline; }
-  .button.primary { font-size: 22px; padding: 16px 20px; }
 }
 @keyframes warp {
   from { opacity: 0; transform: translateZ(-900px) translateY(60px); filter: blur(6px); }
@@ -168,9 +167,12 @@ a { color: var(--lavender); }
 .tagline { max-width: 560px; margin: 14px auto 28px; color: #c9c4e6; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+/* Every button the same size, on phones too; the main one is violet. */
 .button {
   display: inline-block;
-  padding: 12px 20px;
+  padding: 11px 20px;
+  font-size: 16px;
+  line-height: 1.3;
   color: var(--white);
   text-decoration: none;
   font-weight: 700;
@@ -297,7 +299,7 @@ form.message textarea:focus, form.message input:focus { outline: 2px solid var(-
 form.message ::placeholder { color: var(--grey); }
 form.message .trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
 form.message p { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-form.message button { font: inherit; font-weight: 700; cursor: pointer; }
+form.message button { font-family: inherit; cursor: pointer; }
 form.message button:disabled { opacity: .6; cursor: wait; }
 form.message .sent { color: var(--blue); }
 form.message .failed { color: #ff8fb0; }
@@ -319,12 +321,12 @@ form.message .failed { color: #ff8fb0; }
 .apk-updated { margin: 16px 0 0; color: var(--grey); font-size: 14px; }
 /* The Android page's download: icon and words centred in one line, the size
    and date under it; on a phone the button spans the panel. */
-.button.download { display: inline-flex; align-items: center; justify-content: center; gap: .5em; font-size: 17px; }
+.button.download { display: inline-flex; align-items: center; justify-content: center; gap: .5em; }
 .button.download .i { margin: 0; }
 .download-meta small { font-size: inherit; }
 .download-meta span, .download-meta a { white-space: nowrap; }
 @media (max-width: 560px) {
-  .download-row .button.download { display: flex; width: 100%; padding: 14px 12px; }
+  .download-row .button.download { display: flex; width: 100%; }
   .download-meta { text-align: center; }
 }
 
@@ -377,8 +379,7 @@ footer p { margin: 6px 0; }
   #play { display: none; }
   /* Buttons stacked, with room between their metal frames. */
   .actions { flex-direction: column; align-items: stretch; gap: 16px; max-width: 280px; margin: 0 auto; }
-  .actions .button { text-align: center; padding: 9px 16px; font-size: 15px; }
-  .actions .button.primary { padding: 11px 16px; font-size: 19px; }
+  .actions .button { text-align: center; }
   .panel.two { gap: 22px; }
   /* The guide cards as a compact grid of links. */
   .cards { grid-template-columns: 1fr; gap: 14px; }
