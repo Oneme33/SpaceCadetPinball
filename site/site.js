@@ -54,7 +54,8 @@
 
   // --- High scores page: the top tens from api/scores.php. -----------------
   // Like an arcade's attract mode the lists take turns (week, year, all
-  // time) until the reader picks one; with reduced motion they stay put.
+  // time) until the reader picks one or scrolls; with reduced motion they
+  // stay put.
   var arcade = document.getElementById('arcade');
   if (arcade) {
     var rowsEl = document.getElementById('arcade-rows');
@@ -125,6 +126,11 @@
       load(state.easy);
     });
     if (cycling) {
+      // Reading on (scrolling, touching the page) also stops the turns: the
+      // list stays put under your finger.
+      ['scroll', 'touchstart', 'wheel'].forEach(function (type) {
+        window.addEventListener(type, stopCycling, { passive: true, once: true });
+      });
       timer = setInterval(function () {
         if (!cycling || document.hidden || !data[state.easy]) return;
         var order = ['week', 'year', 'all'];

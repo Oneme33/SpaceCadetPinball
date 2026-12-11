@@ -281,7 +281,9 @@ main { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; }
 
 /* Each display lights up in turn when a list comes up. */
 .hs-board.reveal .hs-dmd { animation: hs-light .45s steps(3) backwards; animation-delay: calc(var(--n, 0) * 60ms); }
-@keyframes hs-light { from { filter: brightness(.15); } to { filter: brightness(1); } }
+/* Opacity, not a filter: Safari on iPhone holds filter animations while you
+   scroll, which left the displays dark. */
+@keyframes hs-light { from { opacity: .15; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hs-board.reveal .hs-dmd { animation: none; } }
 
 .bottom-actions { margin: 8px 0 12px; }
