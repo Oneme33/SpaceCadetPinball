@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only for the online high scores and messages, sent when the player asks. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="Space Cadet"
         android:name="${applicationName}"

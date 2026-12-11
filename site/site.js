@@ -52,6 +52,36 @@
     if (panel && !url) panel.hidden = true;
   }
 
+  // --- Online high scores (api/scores.php), Normal mode. --------------------
+  var boards = document.querySelectorAll('[data-board]');
+  if (boards.length) {
+    var fill = function (data) {
+      boards.forEach(function (list) {
+        var rows = data ? data[list.getAttribute('data-board')] || [] : null;
+        list.textContent = '';
+        if (!rows || !rows.length) {
+          var empty = document.createElement('li');
+          empty.className = 'empty';
+          empty.textContent = rows ? 'No scores yet. Be the first!' : 'The high scores could not be loaded.';
+          list.appendChild(empty);
+          return;
+        }
+        rows.forEach(function (row) {
+          var li = document.createElement('li');
+          var who = document.createElement('b');
+          who.textContent = row.i;
+          var score = document.createElement('span');
+          score.textContent = Number(row.s).toLocaleString('en-US');
+          li.append(who, score);
+          list.appendChild(li);
+        });
+      });
+    };
+    fetch('/api/scores.php?mode=normal')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(fill, function () { fill(null); });
+  }
+
   // --- APK size, if the server tells. ------------------------------------
   var size = document.getElementById('apk-size');
   if (size) {

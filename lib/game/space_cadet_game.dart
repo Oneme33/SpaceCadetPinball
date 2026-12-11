@@ -9,7 +9,7 @@ import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart' show KeyEventResult;
+import 'package:flutter/widgets.dart' show FocusNode, KeyEventResult;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../dat/pinball_data.dart';
@@ -791,6 +791,8 @@ class SpaceCadetGame extends FlameGame with KeyboardEvents {
       audio.playMusic();
     }
     if (to == GamePhase.gameOver) {
+      finalScore = rules.score.score;
+      finalEasy = _easyGame;
       final finished = settings.gamesFinished + 1;
       settings.gamesFinished = finished;
       _asksSupport = Support.asks(
@@ -807,6 +809,17 @@ class SpaceCadetGame extends FlameGame with KeyboardEvents {
   }
 
   bool _asksSupport = false;
+
+  /// The score of the game that just ended and whether it counts as easy,
+  /// for the online high scores on the game-over screen.
+  int finalScore = 0;
+  bool finalEasy = false;
+
+  /// The game's keyboard focus (passed to the GameWidget). Overlays that
+  /// take the keys for themselves (typing a message, choosing letters)
+  /// give it back with this when they are done.
+  final FocusNode keyboardFocus = FocusNode(debugLabel: 'game');
+  void takeKeyboard() => keyboardFocus.requestFocus();
 
   /// Whether this game-over screen offers the support link.
   bool get asksSupport => _asksSupport;

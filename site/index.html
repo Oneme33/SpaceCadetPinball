@@ -120,6 +120,18 @@
         <p>Free? Like the original? On Windows 11, Mac or a phone? HD graphics and easy mode? The answers.</p></a>
     </nav>
 
+    <section class="panel two" id="scores">
+      <div>
+        <h2>High scores this week</h2>
+        <ol class="board" data-board="week"><li class="empty">Loading…</li></ol>
+      </div>
+      <div>
+        <h2>All time</h2>
+        <ol class="board" data-board="all"><li class="empty">Loading…</li></ol>
+      </div>
+      <p class="note wide">Normal mode, web and Android together. Make the top ten and the game asks for your three letters.</p>
+    </section>
+
     <section class="panel support-panel" id="support-panel">
       <h2>Keep classic pinball alive</h2>
       <p>Space Cadet is free to play, without ads, and it stays that way. Behind it are many evenings of work:
@@ -129,6 +141,22 @@
         If you enjoyed a few games here, a small contribution helps make that happen.</p>
       <p><a class="button support" href="https://whydonate.com/fundraising/space-cadet-pinball" id="support-button-2" target="_blank" rel="noopener" data-count="support-bottom">♥ Support the project</a></p>
       <p class="note">Playing stays free, with or without a contribution.</p>
+    </section>
+
+    <section class="panel" id="message">
+      <h2>Leave a message</h2>
+      <p>Something to improve, a bug, a table you would like to see? It goes straight to the maker.</p>
+      <form class="message" data-message="site">
+        <label for="message-text" class="visually-hidden">Your message</label>
+        <textarea id="message-text" name="message" rows="4" maxlength="2000" required minlength="2" placeholder="Your message"></textarea>
+        <label for="message-contact" class="visually-hidden">E-mail (optional)</label>
+        <input id="message-contact" name="contact" type="email" maxlength="200" placeholder="E-mail, if you would like an answer (optional)" autocomplete="email">
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p><button class="button" type="submit">Send</button>
+          <span class="sent" data-message-sent hidden>Thank you! Your message has been sent.</span>
+          <span class="failed" data-message-limit hidden>That is enough messages for today. Thank you!</span>
+          <span class="failed" data-message-failed hidden>It could not be sent. Please try again later.</span></p>
+      </form>
     </section>
   </main>
 

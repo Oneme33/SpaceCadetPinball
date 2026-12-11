@@ -12,6 +12,7 @@ dependencies:
     sdk: flutter
   flutter_soloud: ^5.1.5
   forge2d: ^0.15.1
+  http: ^1.7.0
   shared_preferences: ^2.5.5
   url_launcher: ^6.3.3
 

@@ -35,8 +35,10 @@ abstract final class HdParts {
       ..drawPath(
         Path.combine(
           PathOperation.difference,
-          Path()..addOval(Rect.fromCircle(center: at(.06, .1), radius: r * .98)),
-          Path()..addOval(Rect.fromCircle(center: at(-.12, -.17), radius: r * .84)),
+          Path()
+            ..addOval(Rect.fromCircle(center: at(.06, .1), radius: r * .98)),
+          Path()
+            ..addOval(Rect.fromCircle(center: at(-.12, -.17), radius: r * .84)),
         ),
         Paint()
           ..shader = Gradient.linear(

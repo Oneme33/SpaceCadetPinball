@@ -4,13 +4,17 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 
+import '../online/online.dart';
 import '../rules/original_rules.dart';
 import '../rules/score_manager.dart';
 import '../space_cadet_game.dart';
 import 'bitmap_font.dart';
 import 'cadet_flights.dart';
 import 'screen_layout.dart';
+
+part 'online_pages.dart';
 
 /// Flutter overlays: the start and game-over banners and the pause menu.
 /// Only for menus: nothing here rebuilds during play.
@@ -69,7 +73,46 @@ class _GameOver extends StatefulWidget {
 class _GameOverState extends State<_GameOver> {
   bool _scores = false;
 
+  /// Choosing three letters for the online high scores.
+  bool _entry = false;
+
+  /// After the letters: where the score landed (null: not sent).
+  ScorePlaces? _places;
+  bool _sendFailed = false;
+
   SpaceCadetGame get game => widget.game;
+
+  @override
+  void initState() {
+    super.initState();
+    // Does the score make an online list? Then ask for three letters.
+    final score = game.finalScore;
+    if (score > 0) {
+      Online.boards(easy: game.finalEasy).then((boards) {
+        if (mounted && boards != null && boards.takes(score)) {
+          setState(() => _entry = true);
+        }
+      });
+    }
+  }
+
+  void _entered(ScorePlaces? places, {required bool tried}) => setState(() {
+    _entry = false;
+    _places = places;
+    _sendFailed = tried && places == null;
+  });
+
+  /// "week #3 · year #12", for the lists the score made.
+  String? get _placesText {
+    final places = _places;
+    if (places == null) return null;
+    final parts = [
+      for (final l in ScoreList.values)
+        if (places[l] case final p?)
+          '${l == ScoreList.all ? 'all time' : l.name} #$p',
+    ];
+    return parts.isEmpty ? null : parts.join(' · ');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -82,8 +125,18 @@ class _GameOverState extends State<_GameOver> {
           child: _scores
               ? _HighScores(
                   game: game,
+                  easy: game.finalEasy,
+                  list: _places == null
+                      ? null
+                      : ScoreList.values.firstWhere(
+                          (l) => _places![l] != null,
+                          orElse: () => ScoreList.week,
+                        ),
+                  places: _places,
                   onBack: () => setState(() => _scores = false),
                 )
+              : _entry
+              ? _InitialsEntry(game: game, onDone: _entered)
               : Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -93,6 +146,22 @@ class _GameOverState extends State<_GameOver> {
                       textAlign: TextAlign.center,
                       style: _heading,
                     ),
+                    if (_placesText case final text?) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        'Online: $text',
+                        textAlign: TextAlign.center,
+                        style: _label.copyWith(color: _blue),
+                      ),
+                    ],
+                    if (_sendFailed) ...[
+                      const SizedBox(height: 6),
+                      const Text(
+                        'The online high scores could not be reached.',
+                        textAlign: TextAlign.center,
+                        style: _small,
+                      ),
+                    ],
                     if (!_touch(game)) ...[
                       const SizedBox(height: 6),
                       const Text(
@@ -143,71 +212,6 @@ class _GameOverState extends State<_GameOver> {
                 ),
         ),
       ),
-    );
-  }
-}
-
-/// The top five of both tables, as kept between sessions. The original
-/// shows its table in a dialog; names are not asked here. Shown from the
-/// pause menu and from the game-over screen.
-class _HighScores extends StatelessWidget {
-  const _HighScores({required this.game, required this.onBack});
-  final SpaceCadetGame game;
-  final VoidCallback onBack;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = game.settings;
-    Widget table(String title, List<int> scores) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: _Panel(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(title, style: _label.copyWith(color: _blue)),
-              const SizedBox(height: 6),
-              for (var i = 0; i < OriginalRules.highScoreCount; i++)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 2),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 24,
-                        child: Text('${i + 1}.', style: _label),
-                      ),
-                      Expanded(
-                        child: Text(
-                          i < scores.length
-                              ? ScoreManager.format(scores[i])
-                              : '—',
-                          textAlign: TextAlign.right,
-                          style: _label.copyWith(
-                            color: i < scores.length ? _white : _grey,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text('HIGH SCORES', textAlign: TextAlign.center, style: _heading),
-        const SizedBox(height: 10),
-        table('Normal', s.highScoresFor(easy: false)),
-        table('Easy', s.highScoresFor(easy: true)),
-        const SizedBox(height: 10),
-        _Row(label: 'Back', onTap: onBack),
-      ],
     );
   }
 }
@@ -455,7 +459,7 @@ class _PauseMenu extends StatefulWidget {
   State<_PauseMenu> createState() => _PauseMenuState();
 }
 
-enum _Page { menu, guide, scores }
+enum _Page { menu, guide, scores, message }
 
 class _PauseMenuState extends State<_PauseMenu> {
   bool _loadingHd = false;
@@ -481,6 +485,10 @@ class _PauseMenuState extends State<_PauseMenu> {
               _Page.menu => _menu(),
               _Page.guide => _guidePage(),
               _Page.scores => _HighScores(
+                game: game,
+                onBack: () => setState(() => _page = _Page.menu),
+              ),
+              _Page.message => _MessagePage(
                 game: game,
                 onBack: () => setState(() => _page = _Page.menu),
               ),
@@ -601,11 +609,25 @@ class _PauseMenuState extends State<_PauseMenu> {
             onTap: () => setState(() => s.haptics = !s.haptics),
           ),
         const SizedBox(height: 6),
-        _Row(
-          label: '♥ Support the project',
-          value: '↗',
-          color: _pink,
-          onTap: () => game.openSupport('menu'),
+        Row(
+          children: [
+            Expanded(
+              child: _Row(
+                label: '♥ Support',
+                value: '↗',
+                color: _pink,
+                onTap: () => game.openSupport('menu'),
+              ),
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              child: _Row(
+                label: 'Message',
+                value: '✉',
+                onTap: () => setState(() => _page = _Page.message),
+              ),
+            ),
+          ],
         ),
         if (!_touch(game)) ...[
           const SizedBox(height: 8),

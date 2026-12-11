@@ -226,6 +226,36 @@ main { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; }
 }
 .start small { color: var(--grey); padding: 0 16px; text-align: center; }
 .support-panel p { max-width: 680px; }
+
+/* Online high scores: place, three letters, the score in the blue of the digits. */
+.panel .wide { grid-column: 1 / -1; margin-top: 0; }
+.board { list-style: none; margin: 0; padding: 8px 12px; background: var(--panel);
+  border: 2px solid; border-color: var(--metal-dark) var(--metal-light) var(--metal-light) var(--metal-dark);
+  counter-reset: place; font-variant-numeric: tabular-nums; }
+.board li { display: flex; gap: 12px; padding: 2px 0; counter-increment: place; }
+.board li::before { content: counter(place) "."; width: 2.2em; color: var(--grey); }
+.board li b { width: 3.2em; letter-spacing: 1px; }
+.board li span { margin-left: auto; color: var(--blue); font-weight: 700; }
+.board li.empty { color: var(--grey); }
+.board li.empty::before { content: none; }
+
+/* Leave a message. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+form.message { max-width: 680px; }
+form.message textarea, form.message input {
+  display: block; width: 100%; margin: 0 0 10px; padding: 10px 12px;
+  font: inherit; color: var(--white); background: var(--panel);
+  border: 2px solid; border-color: var(--metal-dark) var(--metal-light) var(--metal-light) var(--metal-dark);
+}
+form.message textarea { resize: vertical; min-height: 96px; }
+form.message textarea:focus, form.message input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+form.message ::placeholder { color: var(--grey); }
+form.message .trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
+form.message p { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+form.message button { font: inherit; font-weight: 700; cursor: pointer; }
+form.message button:disabled { opacity: .6; cursor: wait; }
+form.message .sent { color: var(--blue); }
+form.message .failed { color: #ff8fb0; }
 .note { margin: 14px 0 0; color: var(--grey); font-size: 14px; }
 .hint { margin: 12px 0 0; color: var(--grey); font-size: 14px; }
 

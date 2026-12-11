@@ -58,6 +58,7 @@ class _SpaceCadetAppState extends State<SpaceCadetApp> {
                 child: GameWidget<SpaceCadetGame>(
                   game: _game,
                   autofocus: true,
+                  focusNode: _game.keyboardFocus,
                   overlayBuilderMap: overlayBuilders(),
                   // The splash screen covers the loading.
                   loadingBuilder: (_) => const SizedBox.shrink(),

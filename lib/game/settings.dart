@@ -104,6 +104,24 @@ class Settings {
   bool get supportFollowed => _supportFollowed;
   set supportFollowed(bool v) => _set('support_followed', _supportFollowed = v);
 
+  /// The three letters last put on the online high scores, as the start
+  /// for the next time.
+  String get initials {
+    try {
+      return _prefs?.getString('initials') ?? 'AAA';
+    } on Object {
+      return 'AAA';
+    }
+  }
+
+  set initials(String v) {
+    try {
+      _prefs?.setString('initials', v);
+    } on Object {
+      // Not stored.
+    }
+  }
+
   /// Easy mode keeps its own high scores.
   static String _scoresKey(bool easy) =>
       easy ? 'high_scores_easy' : 'high_scores';
