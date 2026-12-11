@@ -169,7 +169,16 @@
   var nav = document.querySelector('.topnav');
   var toggle = nav && nav.querySelector('.menu-toggle');
   if (!toggle) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  var fading = null;
   function set(open) {
+    // Closing an open menu fades it out (see .closing in style.css).
+    clearTimeout(fading);
+    var wasOpen = nav.classList.contains('open');
+    nav.classList.toggle('closing', !open && wasOpen && !still.matches);
+    if (nav.classList.contains('closing')) {
+      fading = setTimeout(function () { nav.classList.remove('closing'); }, 250);
+    }
     nav.classList.toggle('open', open);
     document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');

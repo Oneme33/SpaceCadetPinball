@@ -109,6 +109,8 @@ a { color: var(--lavender); }
     pointer-events: none;
   }
   .open .links { display: flex; }
+  /* Closing: a short fade, the menu sinking back a little. */
+  .closing .links { display: flex; pointer-events: none; animation: menu-out .25s ease-in both; }
   .topnav .links a {
     position: relative; padding: 10px 24px;
     font-size: 30px; font-weight: 900; font-style: italic; letter-spacing: .5px;
@@ -122,6 +124,7 @@ a { color: var(--lavender); }
     border: 3px solid; border-color: var(--metal) var(--metal-dark) var(--metal-dark) var(--metal);
   }
   body.menu-open { overflow: hidden; }
+  @keyframes menu-out { to { opacity: 0; transform: scale(.97); } }
 
   .button .long { display: none; }
   .button .short { display: inline; }
@@ -339,7 +342,16 @@ form.message .failed { color: #ff8fb0; }
 .updates dt:first-child { margin-top: 0; }
 .updates dd { margin: 4px 0 0; }
 .apk-updated { margin: 16px 0 0; color: var(--grey); font-size: 14px; }
-.hero .apk-updated { margin-top: 18px; }
+/* The Android page's download: icon and words centred in one line, the size
+   and date under it; on a phone the button spans the panel. */
+.button.download { display: inline-flex; align-items: center; justify-content: center; gap: .5em; font-size: 17px; }
+.button.download .i { margin: 0; }
+.download-meta small { font-size: inherit; }
+.download-meta span, .download-meta a { white-space: nowrap; }
+@media (max-width: 560px) {
+  .download-row .button.download { display: flex; width: 100%; padding: 14px 12px; }
+  .download-meta { text-align: center; }
+}
 
 footer {
   max-width: 980px; margin: 0 auto; padding: 24px 16px 48px;
