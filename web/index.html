@@ -58,6 +58,10 @@
       /* Shrink-wrapped like Flutter's Column children, with the same room
          for the italic overhang (the gradient only fills the box). */
       display: table; margin: 0 auto;
+      /* One line, as Flutter's (maxLines: 1): Safari on iOS makes its own,
+         wider bold of the regular font file, which wrapped "Space Cadet"
+         onto two lines on a phone until Flutter's first frame. */
+      white-space: nowrap;
       padding: 0.1em 0.25em 0.3em 0.1em;
       color: #b8a4f0;
       /* An outline around the outer edge only, as thick as Flutter's

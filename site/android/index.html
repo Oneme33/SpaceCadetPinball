@@ -61,6 +61,8 @@
       <h2>Download</h2>
       <p>The app is free, without ads, and plays offline.</p>
       <p><a class="button" href="/download/space-cadet.apk" download data-count="apk-download-android"><svg class="i android" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Download the Android app <small id="apk-size"></small></a></p>
+      <!-- The date is filled in by tool/build_site.sh from the newest APK. -->
+      <p class="apk-updated" hidden>This version: <time></time> · <a href="#updates">What's new</a></p>
     </section>
 
     <section class="panel two">
@@ -84,6 +86,18 @@
       </div>
     </section>
 
+    <section class="panel" id="updates">
+      <h2>What's new</h2>
+      <!-- Newest first. A new APK (tool/release_apk.sh) gets a new entry here. -->
+      <dl class="updates">
+        <dt><time datetime="2026-12-10">10 December 2026</time></dt>
+        <dd>Sharper HD graphics: the ball, flippers and plunger are now drawn at full resolution, the ball with the dark reflection of the original. Cleaner scoreboard art and cleaner outlines on the small table parts.</dd>
+        <dt><time datetime="2026-12-09">9 December 2026</time></dt>
+        <dd>A game-over screen with a New Game button, so no keyboard is needed. The logo in the two colours of the original. A support link in the menu.</dd>
+        <dt>October 2026</dt>
+        <dd>The first versions.</dd>
+      </dl>
+    </section>
     <section class="panel">
       <h2>Questions</h2>
       <dl class="faq">

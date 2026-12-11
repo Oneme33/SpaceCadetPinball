@@ -56,11 +56,20 @@ bool _touch(SpaceCadetGame game) =>
 
 const _pink = Color(0xFFFF8FB0);
 
-/// The game-over screen: a New Game button (on a phone there is no F2),
-/// and now and then a line about the project with a support button.
-class _GameOver extends StatelessWidget {
+/// The game-over screen: High Scores and New Game (on a phone there is no
+/// F2), and now and then a line about the project with a support button.
+class _GameOver extends StatefulWidget {
   const _GameOver({required this.game});
   final SpaceCadetGame game;
+
+  @override
+  State<_GameOver> createState() => _GameOverState();
+}
+
+class _GameOverState extends State<_GameOver> {
+  bool _scores = false;
+
+  SpaceCadetGame get game => widget.game;
 
   @override
   Widget build(BuildContext context) {
@@ -70,57 +79,135 @@ class _GameOver extends StatelessWidget {
       child: Center(
         child: _Frame(
           width: 340,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text('GAME OVER', textAlign: TextAlign.center, style: _heading),
-              if (!_touch(game)) ...[
-                const SizedBox(height: 6),
-                const Text(
-                  'Press F2 or Enter for a new game',
-                  textAlign: TextAlign.center,
-                  style: _small,
-                ),
-              ],
-              if (asks) ...[
-                const SizedBox(height: 12),
-                Container(height: 2, color: _metalDark),
-                const SizedBox(height: 12),
-                const Text(
-                  'Space Cadet is free and without ads. '
-                  'Next on the list: Pinball Fantasies.',
-                  textAlign: TextAlign.center,
-                  style: _label,
-                ),
-              ],
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  if (asks) ...[
-                    Expanded(
-                      child: _Row(
+          child: _scores
+              ? _HighScores(
+                  game: game,
+                  onBack: () => setState(() => _scores = false),
+                )
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'GAME OVER',
+                      textAlign: TextAlign.center,
+                      style: _heading,
+                    ),
+                    if (!_touch(game)) ...[
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Press F2 or Enter for a new game',
+                        textAlign: TextAlign.center,
+                        style: _small,
+                      ),
+                    ],
+                    if (asks) ...[
+                      const SizedBox(height: 12),
+                      Container(height: 2, color: _metalDark),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Space Cadet is free and without ads. '
+                        'Next on the list: Pinball Fantasies.',
+                        textAlign: TextAlign.center,
+                        style: _label,
+                      ),
+                    ],
+                    const SizedBox(height: 12),
+                    if (asks)
+                      _Row(
                         label: '♥ Support',
                         color: _pink,
                         center: true,
                         onTap: () => game.openSupport('game-over'),
                       ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _Row(
+                            label: 'High Scores',
+                            center: true,
+                            onTap: () => setState(() => _scores = true),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: _Row(
+                            label: 'New Game',
+                            center: true,
+                            onTap: game.startGame,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 6),
                   ],
-                  Expanded(
-                    child: _Row(
-                      label: 'New Game',
-                      center: true,
-                      onTap: game.startGame,
-                    ),
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The top five of both tables, as kept between sessions. The original
+/// shows its table in a dialog; names are not asked here. Shown from the
+/// pause menu and from the game-over screen.
+class _HighScores extends StatelessWidget {
+  const _HighScores({required this.game, required this.onBack});
+  final SpaceCadetGame game;
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = game.settings;
+    Widget table(String title, List<int> scores) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: _Panel(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(title, style: _label.copyWith(color: _blue)),
+              const SizedBox(height: 6),
+              for (var i = 0; i < OriginalRules.highScoreCount; i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 24,
+                        child: Text('${i + 1}.', style: _label),
+                      ),
+                      Expanded(
+                        child: Text(
+                          i < scores.length
+                              ? ScoreManager.format(scores[i])
+                              : '—',
+                          textAlign: TextAlign.right,
+                          style: _label.copyWith(
+                            color: i < scores.length ? _white : _grey,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
             ],
           ),
         ),
       ),
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('HIGH SCORES', textAlign: TextAlign.center, style: _heading),
+        const SizedBox(height: 10),
+        table('Normal', s.highScoresFor(easy: false)),
+        table('Easy', s.highScoresFor(easy: true)),
+        const SizedBox(height: 10),
+        _Row(label: 'Back', onTap: onBack),
+      ],
     );
   }
 }
@@ -393,7 +480,10 @@ class _PauseMenuState extends State<_PauseMenu> {
             child: switch (_page) {
               _Page.menu => _menu(),
               _Page.guide => _guidePage(),
-              _Page.scores => _scoresPage(),
+              _Page.scores => _HighScores(
+                game: game,
+                onBack: () => setState(() => _page = _Page.menu),
+              ),
             },
           ),
         ),
@@ -556,63 +646,6 @@ class _PauseMenuState extends State<_PauseMenu> {
             ),
           ),
         ),
-        const SizedBox(height: 10),
-        _Row(label: 'Back', onTap: () => setState(() => _page = _Page.menu)),
-      ],
-    );
-  }
-
-  /// The top five of both tables, as kept between sessions. The original
-  /// shows its table in a dialog; names are not asked here.
-  Widget _scoresPage() {
-    final s = game.settings;
-    Widget table(String title, List<int> scores) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: _Panel(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(title, style: _label.copyWith(color: _blue)),
-              const SizedBox(height: 6),
-              for (var i = 0; i < OriginalRules.highScoreCount; i++)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 2),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 24,
-                        child: Text('${i + 1}.', style: _label),
-                      ),
-                      Expanded(
-                        child: Text(
-                          i < scores.length
-                              ? ScoreManager.format(scores[i])
-                              : '—',
-                          textAlign: TextAlign.right,
-                          style: _label.copyWith(
-                            color: i < scores.length ? _white : _grey,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text('HIGH SCORES', textAlign: TextAlign.center, style: _heading),
-        const SizedBox(height: 10),
-        table('Normal', s.highScoresFor(easy: false)),
-        table('Easy', s.highScoresFor(easy: true)),
         const SizedBox(height: 10),
         _Row(label: 'Back', onTap: () => setState(() => _page = _Page.menu)),
       ],

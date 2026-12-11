@@ -21,3 +21,4 @@ cp build/app/outputs/flutter-apk/app-release.apk "$TMP/$NAME.apk"
 (cd "$TMP" && zip -q -9 "$ROOT/dist/$NAME.zip" "$NAME.apk")
 rm -rf "$TMP"
 echo "dist/$NAME.zip"
+echo "Add a line for this version under \"What's new\" in site/android/index.html."
