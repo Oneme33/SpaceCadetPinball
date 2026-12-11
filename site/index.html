@@ -52,9 +52,11 @@
     <div class="links" id="menu">
       <a style="--i:0" href="/how-to-play/">How to play</a>
       <a style="--i:1" href="/missions/">Missions</a>
-      <a style="--i:2" href="/android/">Android</a>
-      <a style="--i:3" href="/faq/">Q&amp;A</a>
-      <a style="--i:4" href="/play/" class="go">Play</a>
+      <a style="--i:2" href="/high-scores/">High scores</a>
+      <a style="--i:3" href="/android/">Android</a>
+      <a style="--i:4" href="/faq/">Q&amp;A</a>
+      <a style="--i:5" href="/message/">Message</a>
+      <a style="--i:6" href="/play/" class="go">Play</a>
     </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
       <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -120,18 +122,6 @@
         <p>Free? Like the original? On Windows 11, Mac or a phone? HD graphics and easy mode? The answers.</p></a>
     </nav>
 
-    <section class="panel two" id="scores">
-      <div>
-        <h2>High scores this week</h2>
-        <ol class="board" data-board="week"><li class="empty">Loading…</li></ol>
-      </div>
-      <div>
-        <h2>All time</h2>
-        <ol class="board" data-board="all"><li class="empty">Loading…</li></ol>
-      </div>
-      <p class="note wide">Normal mode, web and Android together. Make the top ten and the game asks for your three letters.</p>
-    </section>
-
     <section class="panel support-panel" id="support-panel">
       <h2>Keep classic pinball alive</h2>
       <p>Space Cadet is free to play, without ads, and it stays that way. Behind it are many evenings of work:
@@ -143,27 +133,12 @@
       <p class="note">Playing stays free, with or without a contribution.</p>
     </section>
 
-    <section class="panel" id="message">
-      <h2>Leave a message</h2>
-      <p>Something to improve, a bug, a table you would like to see? It goes straight to the maker.</p>
-      <form class="message" data-message="site">
-        <label for="message-text" class="visually-hidden">Your message</label>
-        <textarea id="message-text" name="message" rows="4" maxlength="2000" required minlength="2" placeholder="Your message"></textarea>
-        <label for="message-contact" class="visually-hidden">E-mail (optional)</label>
-        <input id="message-contact" name="contact" type="email" maxlength="200" placeholder="E-mail, if you would like an answer (optional)" autocomplete="email">
-        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p><button class="button" type="submit">Send</button>
-          <span class="sent" data-message-sent hidden>Thank you! Your message has been sent.</span>
-          <span class="failed" data-message-limit hidden>That is enough messages for today. Thank you!</span>
-          <span class="failed" data-message-failed hidden>It could not be sent. Please try again later.</span></p>
-      </form>
-    </section>
   </main>
 
   <footer>
     <p>A fan-made recreation, not affiliated with or endorsed by Microsoft.
       3D Pinball for Windows – Space Cadet © Microsoft and Cinematronics.</p>
-    <p><a href="/how-to-play/">How to play</a> · <a href="/missions/">Missions and ranks</a> · <a href="/android/">Android app</a> · <a href="/faq/">Q&amp;A</a> · <a href="/play/">Play</a></p>
+    <p><a href="/how-to-play/">How to play</a> · <a href="/missions/">Missions and ranks</a> · <a href="/high-scores/">High scores</a> · <a href="/android/">Android app</a> · <a href="/faq/">Q&amp;A</a> · <a href="/message/">Leave a message</a> · <a href="/play/">Play</a></p>
     <p>Built with Flutter, Flame and Box2D. Rules and physics after the
       <a href="https://github.com/k4zmu2a/SpaceCadetPinball">SpaceCadetPinball</a> decompilation (MIT).
       Music played with <a href="https://github.com/schellingb/TinySoundFont">TinySoundFont</a> and

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Dark from the very first frame, before the stylesheet arrives. -->
+  <meta name="color-scheme" content="dark">
+  <style>html{background:#000;color:#f2f2f2}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space Cadet Pinball High Scores – This Week, This Year and All Time</title>
+  <meta name="description" content="The online high scores of Space Cadet Pinball: the top ten of this week, this year and all time, for Normal and Easy mode. Make the list and leave your three letters, arcade style.">
+  <link rel="canonical" href="https://space-cadet.nl/high-scores/">
+  <meta name="theme-color" content="#06041a">
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Space Cadet Pinball">
+  <meta property="og:title" content="Space Cadet Pinball High Scores – This Week, This Year and All Time">
+  <meta property="og:description" content="The online high scores of Space Cadet Pinball: the top ten of this week, this year and all time, for Normal and Easy mode. Make the list and leave your three letters, arcade style.">
+  <meta property="og:url" content="https://space-cadet.nl/high-scores/">
+  <meta property="og:image" content="https://space-cadet.nl/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Space Cadet Pinball", "item": "https://space-cadet.nl/" },
+      { "@type": "ListItem", "position": 2, "name": "High scores", "item": "https://space-cadet.nl/high-scores/" }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <nav class="topnav" aria-label="Main">
+    <a href="/" class="homelink" aria-label="Home"><img src="/icon.png" alt="" width="24" height="24"></a>
+    <div class="links" id="menu">
+      <a style="--i:0" href="/how-to-play/">How to play</a>
+      <a style="--i:1" href="/missions/">Missions</a>
+      <a style="--i:2" href="/high-scores/" aria-current="page">High scores</a>
+      <a style="--i:3" href="/android/">Android</a>
+      <a style="--i:4" href="/faq/">Q&amp;A</a>
+      <a style="--i:5" href="/message/">Message</a>
+      <a style="--i:6" href="/play/" class="go">Play</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </nav>
+
+  <header class="hero small-hero">
+    <a class="home" href="/"><img class="icon" src="/icon.png" alt="" width="56" height="56"><span class="logo"><span class="small">3D Pinball</span><span class="big">Space Cadet</span></span></a>
+    <h1 class="page-title">High scores</h1>
+    <nav class="actions">
+      <a class="button primary" href="/play/" data-count="play-from-high-scores"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play in your browser</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel hs-panel">
+      <div class="arcade" id="arcade" data-easy="0" data-list="week">
+        <div class="arcade-tabs" role="group" aria-label="Period">
+          <button type="button" data-list="week" aria-pressed="true">This week</button>
+          <button type="button" data-list="year" aria-pressed="false">This year</button>
+          <button type="button" data-list="all" aria-pressed="false">All time</button>
+        </div>
+        <div class="hs-board">
+          <p class="hs-label">High scores</p>
+          <p class="hs-sub" aria-live="polite"><span id="arcade-board-name">This week</span> · <span id="arcade-mode-name">Normal</span></p>
+          <div class="hs-champion" id="hs-champion">
+            <span class="hs-tag">Grand champion</span>
+            <span class="hs-dmd hs-big"><b class="hs-name" id="hs-champion-name">---</b><span class="hs-score" id="hs-champion-score">0</span></span>
+          </div>
+          <ol class="hs-list" id="arcade-rows" start="2"></ol>
+          <p class="hs-note" id="hs-note" hidden></p>
+          <a class="hs-start" href="/play/" data-count="play-from-high-scores-board">Press start</a>
+        </div>
+        <div class="arcade-tabs" role="group" aria-label="Mode">
+          <button type="button" data-easy="0" aria-pressed="true">Normal</button>
+          <button type="button" data-easy="1" aria-pressed="false">Easy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>How to get on the list</h2>
+      <p>Finish a game with a score in the top ten of the week, the year or all time, and the game asks for your
+        three letters, just like on a real pinball machine. The web game and the Android app share the same lists;
+        Normal and Easy mode each have their own. The weekly list starts fresh every Monday, the yearly one on 1 January.</p>
+      <p class="note">Only three letters and a score are kept: no names, no accounts.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="/">Home</a> · <a href="/how-to-play/">How to play</a> · <a href="/missions/">Missions and ranks</a> · <a href="/high-scores/">High scores</a> · <a href="/android/">Android app</a> · <a href="/faq/">Q&amp;A</a> · <a href="/message/">Leave a message</a> · <a href="/play/">Play</a></p>
+    <p>A fan-made recreation, not affiliated with or endorsed by Microsoft.
+      3D Pinball for Windows – Space Cadet © Microsoft and Cinematronics.</p>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script src="/site.js"></script>
+  <script src="/stats/visits.js" defer></script>
+</body>
+</html>

@@ -52,34 +52,90 @@
     if (panel && !url) panel.hidden = true;
   }
 
-  // --- Online high scores (api/scores.php), Normal mode. --------------------
-  var boards = document.querySelectorAll('[data-board]');
-  if (boards.length) {
-    var fill = function (data) {
-      boards.forEach(function (list) {
-        var rows = data ? data[list.getAttribute('data-board')] || [] : null;
-        list.textContent = '';
-        if (!rows || !rows.length) {
-          var empty = document.createElement('li');
-          empty.className = 'empty';
-          empty.textContent = rows ? 'No scores yet. Be the first!' : 'The high scores could not be loaded.';
-          list.appendChild(empty);
-          return;
-        }
-        rows.forEach(function (row) {
-          var li = document.createElement('li');
-          var who = document.createElement('b');
-          who.textContent = row.i;
-          var score = document.createElement('span');
-          score.textContent = Number(row.s).toLocaleString('en-US');
-          li.append(who, score);
-          list.appendChild(li);
-        });
+  // --- High scores page: the top tens from api/scores.php. -----------------
+  // Like an arcade's attract mode the lists take turns (week, year, all
+  // time) until the reader picks one; with reduced motion they stay put.
+  var arcade = document.getElementById('arcade');
+  if (arcade) {
+    var LISTS = { week: 'This week', year: 'This year', all: 'All time' };
+    var rowsEl = document.getElementById('arcade-rows');
+    var board = arcade.querySelector('.hs-board');
+    var champion = document.getElementById('hs-champion');
+    var note = document.getElementById('hs-note');
+    var data = {};      // mode ('0'/'1') -> lists, or null when they could not be had
+    var state = { list: 'week', easy: '0' };
+    var cycling = !still;
+    var timer = null;
+
+    var pressed = function () {
+      arcade.querySelectorAll('button[data-list]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-list') === state.list));
       });
+      arcade.querySelectorAll('button[data-easy]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-easy') === state.easy));
+      });
+      document.getElementById('arcade-board-name').textContent = LISTS[state.list];
+      document.getElementById('arcade-mode-name').textContent = state.easy === '1' ? 'Easy' : 'Normal';
     };
-    fetch('/api/scores.php?mode=normal')
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(fill, function () { fill(null); });
+    var display = function (el, row) {
+      el.querySelector('.hs-name').textContent = row ? row.i : '---';
+      el.querySelector('.hs-score').textContent = row ? Number(row.s).toLocaleString('en-US') : '0';
+      el.title = row ? 'Played on ' + row.d : '';
+    };
+    var draw = function () {
+      pressed();
+      var lists = data[state.easy];
+      var rows = lists ? lists[state.list] || [] : [];
+      note.hidden = !!lists;
+      note.textContent = lists === null ? 'The high scores could not be loaded. Try again later.' : 'Loading…';
+      if (lists && !rows.length) {
+        note.hidden = false;
+        note.textContent = 'No scores yet. Be the first!';
+      }
+      display(champion, rows[0]);
+      champion.classList.toggle('empty', !rows[0]);
+      rowsEl.textContent = '';
+      for (var n = 1; n < 10; n++) {
+        var li = document.createElement('li');
+        var dmd = document.createElement('span');
+        dmd.className = 'hs-dmd';
+        dmd.style.setProperty('--n', n);
+        dmd.innerHTML = '<b class="hs-name"></b><span class="hs-score"></span>';
+        display(dmd, rows[n]);
+        if (!rows[n]) li.className = 'empty';
+        li.appendChild(dmd);
+        rowsEl.appendChild(li);
+      }
+      board.classList.remove('reveal');
+      void board.offsetWidth; // restart the lighting up
+      if (lists) board.classList.add('reveal');
+    };
+    var load = function (easy) {
+      if (data[easy] !== undefined) return draw();
+      draw();
+      fetch('/api/scores.php?mode=' + (easy === '1' ? 'easy' : 'normal'))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+        .then(function (lists) { data[easy] = lists; if (state.easy === easy) draw(); });
+    };
+    var stopCycling = function () { cycling = false; clearInterval(timer); };
+    arcade.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      stopCycling();
+      if (b.hasAttribute('data-list')) state.list = b.getAttribute('data-list');
+      if (b.hasAttribute('data-easy')) state.easy = b.getAttribute('data-easy');
+      load(state.easy);
+    });
+    if (cycling) {
+      timer = setInterval(function () {
+        if (!cycling || document.hidden || !data[state.easy]) return;
+        var order = ['week', 'year', 'all'];
+        state.list = order[(order.indexOf(state.list) + 1) % order.length];
+        draw();
+      }, 7000);
+    }
+    load('0');
   }
 
   // --- APK size, if the server tells. ------------------------------------

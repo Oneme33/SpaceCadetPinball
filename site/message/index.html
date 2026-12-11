@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Dark from the very first frame, before the stylesheet arrives. -->
+  <meta name="color-scheme" content="dark">
+  <style>html{background:#000;color:#f2f2f2}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leave a Message – Space Cadet Pinball</title>
+  <meta name="description" content="Something to improve in Space Cadet Pinball, a bug, an idea or a table you would like to see? Leave a message for the maker.">
+  <link rel="canonical" href="https://space-cadet.nl/message/">
+  <meta name="theme-color" content="#06041a">
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Space Cadet Pinball">
+  <meta property="og:title" content="Leave a Message – Space Cadet Pinball">
+  <meta property="og:description" content="Something to improve in Space Cadet Pinball, a bug, an idea or a table you would like to see? Leave a message for the maker.">
+  <meta property="og:url" content="https://space-cadet.nl/message/">
+  <meta property="og:image" content="https://space-cadet.nl/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Space Cadet Pinball", "item": "https://space-cadet.nl/" },
+      { "@type": "ListItem", "position": 2, "name": "Leave a message", "item": "https://space-cadet.nl/message/" }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <nav class="topnav" aria-label="Main">
+    <a href="/" class="homelink" aria-label="Home"><img src="/icon.png" alt="" width="24" height="24"></a>
+    <div class="links" id="menu">
+      <a style="--i:0" href="/how-to-play/">How to play</a>
+      <a style="--i:1" href="/missions/">Missions</a>
+      <a style="--i:2" href="/high-scores/">High scores</a>
+      <a style="--i:3" href="/android/">Android</a>
+      <a style="--i:4" href="/faq/">Q&amp;A</a>
+      <a style="--i:5" href="/message/" aria-current="page">Message</a>
+      <a style="--i:6" href="/play/" class="go">Play</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </nav>
+
+  <header class="hero small-hero">
+    <a class="home" href="/"><img class="icon" src="/icon.png" alt="" width="56" height="56"><span class="logo"><span class="small">3D Pinball</span><span class="big">Space Cadet</span></span></a>
+    <h1 class="page-title">Leave a message</h1>
+    <nav class="actions">
+      <a class="button primary" href="/play/" data-count="play-from-message"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play in your browser</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel" id="message">
+      <p>Something to improve, a bug, a table you would like to see? It goes straight to the maker,
+        who reads every message.</p>
+      <form class="message" data-message="site">
+        <label for="message-text" class="visually-hidden">Your message</label>
+        <textarea id="message-text" name="message" rows="6" maxlength="2000" required minlength="2" placeholder="Your message"></textarea>
+        <label for="message-contact" class="visually-hidden">E-mail (optional)</label>
+        <input id="message-contact" name="contact" type="email" maxlength="200" placeholder="E-mail, if you would like an answer (optional)" autocomplete="email">
+        <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p><button class="button" type="submit">Send</button>
+          <span class="sent" data-message-sent hidden>Thank you! Your message has been sent.</span>
+          <span class="failed" data-message-limit hidden>That is enough messages for today. Thank you!</span>
+          <span class="failed" data-message-failed hidden>It could not be sent. Please try again later.</span></p>
+      </form>
+      <p class="note">Your e-mail address is only used to answer you. In the game you find the same form under Message in the menu.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="/">Home</a> · <a href="/how-to-play/">How to play</a> · <a href="/missions/">Missions and ranks</a> · <a href="/high-scores/">High scores</a> · <a href="/android/">Android app</a> · <a href="/faq/">Q&amp;A</a> · <a href="/message/">Leave a message</a> · <a href="/play/">Play</a></p>
+    <p>A fan-made recreation, not affiliated with or endorsed by Microsoft.
+      3D Pinball for Windows – Space Cadet © Microsoft and Cinematronics.</p>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script src="/site.js"></script>
+  <script src="/stats/visits.js" defer></script>
+</body>
+</html>
