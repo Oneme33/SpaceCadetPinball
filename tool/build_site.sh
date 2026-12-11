@@ -40,7 +40,7 @@ if [ -n "$ZIP" ]; then
     if [ -n "$DAY" ]; then
       ISO=$(date -j -f %Y%m%d "$DAY" +%F)
       LONG=$(LC_ALL=en_GB.UTF-8 date -j -f %Y%m%d "$DAY" "+%-d %B %Y")
-      sed -i '' -e "s#<p class=\"apk-updated\" hidden>#<p class=\"apk-updated\">#" \
+      sed -i '' -e "s#\(<p class=\"apk-updated[^\"]*\"\) hidden>#\1>#" \
         -e "s#<time></time>#<time datetime=\"$ISO\">$LONG</time>#" "$page"
     fi
   done
