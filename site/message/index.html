@@ -51,11 +51,7 @@
   </nav>
 
   <header class="hero small-hero">
-    <a class="home" href="/"><img class="icon" src="/icon.png" alt="" width="56" height="56"><span class="logo"><span class="small">3D Pinball</span><span class="big">Space Cadet</span></span></a>
     <h1 class="page-title">Leave a message</h1>
-    <nav class="actions">
-      <a class="button primary" href="/play/" data-count="play-from-message"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play in your browser</a>
-    </nav>
   </header>
 
   <main>
@@ -65,15 +61,13 @@
       <form class="message" data-message="site">
         <label for="message-text" class="visually-hidden">Your message</label>
         <textarea id="message-text" name="message" rows="6" maxlength="2000" required minlength="2" placeholder="Your message"></textarea>
-        <label for="message-contact" class="visually-hidden">E-mail (optional)</label>
-        <input id="message-contact" name="contact" type="email" maxlength="200" placeholder="E-mail, if you would like an answer (optional)" autocomplete="email">
         <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p><button class="button" type="submit">Send</button>
+        <p><button class="button primary" type="submit">Send</button>
           <span class="sent" data-message-sent hidden>Thank you! Your message has been sent.</span>
           <span class="failed" data-message-limit hidden>That is enough messages for today. Thank you!</span>
           <span class="failed" data-message-failed hidden>It could not be sent. Please try again later.</span></p>
       </form>
-      <p class="note">Your e-mail address is only used to answer you. In the game you find the same form under Message in the menu.</p>
+      <p class="note">In the game you find the same form under Message in the menu.</p>
     </section>
   </main>
 

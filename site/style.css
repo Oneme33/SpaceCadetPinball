@@ -110,17 +110,17 @@ a { color: var(--lavender); }
   }
   .open .links { display: flex; }
   /* Closing: a short fade, the menu sinking back a little. */
-  .closing .links { display: flex; pointer-events: none; animation: menu-out .25s ease-in both; }
+  .closing .links { display: flex; pointer-events: none; animation: menu-out .12s ease-in both; }
   .topnav .links a {
-    position: relative; padding: 10px 24px;
-    font-size: 30px; font-weight: 900; font-style: italic; letter-spacing: .5px;
+    position: relative; padding: 7px 20px;
+    font-size: 22px; font-weight: 900; font-style: italic; letter-spacing: .5px;
     color: #e4d4fc; text-shadow: 0 0 18px #8c68fc88;
     animation: warp .6s cubic-bezier(.15, .85, .25, 1) both;
     animation-delay: calc(.12s + var(--i) * .07s);
   }
   .topnav .links a[aria-current="page"] { text-underline-offset: 9px; }
   .topnav .links a.go {
-    margin: 18px 0 0; padding: 12px 56px; font-style: normal; color: #fff;
+    margin: 14px 0 0; padding: 10px 44px; font-style: normal; color: #fff;
     border: 3px solid; border-color: var(--metal) var(--metal-dark) var(--metal-dark) var(--metal);
   }
   body.menu-open { overflow: hidden; }
@@ -230,55 +230,40 @@ main { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; }
 .start small { color: var(--grey); padding: 0 16px; text-align: center; }
 .support-panel p { max-width: 680px; }
 
-/* --- High scores: the table's own scoreboard. Bevelled metal around black
-   recessed displays, the digits in the scoreboard's blue on a dot-matrix
-   grid, labels in the red of "BALL"; the grand champion on top, as a pinball
-   machine shows its high scores between games. --- */
-.hs-panel { padding: 18px; }
-.arcade { max-width: 600px; margin: 0 auto; }
-.arcade-tabs { display: flex; gap: 6px; justify-content: center; margin: 0 0 12px; flex-wrap: wrap; }
-.hs-board + .arcade-tabs { margin: 12px 0 0; }
-.arcade-tabs button {
-  font: inherit; font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-  color: #d8d4ee; background: var(--panel); padding: 8px 14px; cursor: pointer;
-  border: 2px solid; border-color: var(--metal-light) var(--metal-dark) var(--metal-dark) var(--metal-light);
+/* --- High scores: the scoreboard's displays straight on the starfield.
+   Black recessed displays, the digits in the lavender blue dots of the
+   game's score digits, labels in the red of "BALL"; the grand champion on
+   top, as a pinball machine shows its high scores between games. --- */
+:root { --score: #a9a7ff; --score-glow: rgba(150, 146, 255, .55); }
+.hs { max-width: 600px; margin: 8px auto 28px; }
+.hs-tabs { display: flex; justify-content: center; gap: 4px; border-bottom: 2px solid var(--metal-dark); }
+.hs-tabs button {
+  font: inherit; font-size: 16px; font-weight: 700; color: var(--grey); background: none; border: 0;
+  padding: 10px 16px 9px; margin-bottom: -2px; cursor: pointer; border-bottom: 3px solid transparent;
 }
-.arcade-tabs button:hover { background: #10142e; color: #fff; }
-.arcade-tabs button[aria-pressed="true"] {
-  color: #fff; background: linear-gradient(#8f72e8, var(--violet) 45%, #45309a);
-  border-color: var(--metal-dark) var(--metal-light) var(--metal-light) var(--metal-dark);
-}
-.arcade-tabs button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.hs-tabs button:hover { color: #fff; }
+.hs-tabs button[aria-selected="true"] { color: #fff; border-bottom-color: var(--red); }
+.hs-tabs button:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.hs-modes { border-bottom: 0; margin: 6px 0 18px; }
+.hs-modes button { font-size: 13px; padding: 4px 12px; letter-spacing: 1px; text-transform: uppercase; border-bottom-width: 2px; }
 
-.hs-board {
-  padding: 16px clamp(10px, 3vw, 22px) 18px; text-align: center;
-  background: linear-gradient(#b4b4b4, var(--metal) 40%, #858585);
-  border: 3px solid; border-color: var(--metal-light) var(--metal-dark) var(--metal-dark) var(--metal-light);
-}
-.hs-board .hs-label {
-  margin: 0; color: var(--red); font-size: clamp(26px, 6vw, 38px); font-weight: 900; font-style: italic;
-  letter-spacing: 3px; text-transform: uppercase; line-height: 1.1;
-  text-shadow: 1px 1px 0 #ffb0b0, -1px -1px 0 #5a0c0c;
-}
-.hs-board .hs-sub { margin: 2px 0 12px; color: #1a1a24; font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
-
-/* A recessed black display with a dot-matrix grid over its light. */
+/* A recessed black display; a dot grid over it, like the game's dotted digits. */
 .hs-dmd {
   position: relative; display: flex; align-items: baseline; gap: 12px;
   background: var(--panel); padding: 6px 12px;
-  border: 3px solid; border-color: var(--metal-dark) var(--metal-light) var(--metal-light) var(--metal-dark);
+  border: 2px solid; border-color: var(--metal-dark) #6c6c6c #6c6c6c var(--metal-dark);
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .hs-dmd::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(circle, transparent 0 1px, rgba(0, 0, 0, .55) 1.3px) 0 0 / 3px 3px;
+  background: radial-gradient(circle, transparent 0 1px, rgba(0, 0, 0, .5) 1.3px) 0 0 / 3px 3px;
 }
-.hs-name { color: var(--white); letter-spacing: 4px; text-shadow: 0 0 6px rgba(255, 255, 255, .45); }
-.hs-score { margin-left: auto; color: var(--blue); text-shadow: 0 0 6px rgba(78, 108, 255, .9), 0 0 14px rgba(78, 108, 255, .5); }
+.hs-name { color: var(--white); letter-spacing: 4px; text-shadow: 0 0 6px rgba(255, 255, 255, .35); }
+.hs-score { margin-left: auto; color: var(--score); text-shadow: 0 0 7px var(--score-glow); }
 
-.hs-champion { margin: 0 0 10px; }
-.hs-tag { display: block; margin: 0 0 4px; color: var(--red); font-size: 13px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; }
+.hs-champion { margin: 0 0 10px; text-align: center; }
+.hs-tag { display: block; margin: 0 0 6px; color: var(--red); font-size: 13px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; }
 .hs-big { font-size: clamp(24px, 6.5vw, 40px); padding: 10px 16px; }
 
 .hs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: place 1; }
@@ -289,25 +274,15 @@ main { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; }
 }
 .hs-list .hs-dmd { flex: 1; font-size: clamp(16px, 4vw, 21px); }
 .hs-list li.empty .hs-name, .hs-list li.empty .hs-score,
-.hs-champion.empty .hs-name, .hs-champion.empty .hs-score { color: #2c2c44; text-shadow: none; }
-.hs-board .hs-note { margin: 12px 0 0; color: #1a1a24; font-weight: 700; }
+.hs-champion.empty .hs-name, .hs-champion.empty .hs-score { color: #2a2a40; text-shadow: none; }
+.hs-board .hs-note { margin: 12px 0 0; text-align: center; color: var(--grey); }
 
 /* Each display lights up in turn when a list comes up. */
 .hs-board.reveal .hs-dmd { animation: hs-light .45s steps(3) backwards; animation-delay: calc(var(--n, 0) * 60ms); }
 @keyframes hs-light { from { filter: brightness(.15); } to { filter: brightness(1); } }
+@media (prefers-reduced-motion: reduce) { .hs-board.reveal .hs-dmd { animation: none; } }
 
-.hs-start {
-  display: inline-block; margin-top: 14px; padding: 7px 18px; color: #fff; text-decoration: none;
-  font-weight: 800; letter-spacing: 3px; text-transform: uppercase; font-size: 14px;
-  background: radial-gradient(circle at 50% 35%, #ff6a6a, var(--red) 55%, #7a0f0f);
-  border: 3px solid; border-color: var(--metal-light) var(--metal-dark) var(--metal-dark) var(--metal-light);
-  border-radius: 999px; animation: hs-blink 1.2s steps(1) infinite;
-}
-.hs-start:hover, .hs-start:focus-visible { animation: none; filter: brightness(1.15); }
-@keyframes hs-blink { 50% { filter: brightness(.55); } }
-@media (prefers-reduced-motion: reduce) {
-  .hs-start, .hs-board.reveal .hs-dmd { animation: none; }
-}
+.bottom-actions { margin: 8px 0 12px; }
 
 /* Leave a message. */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -381,7 +356,13 @@ footer p { margin: 6px 0; }
 .home .logo { margin: 0; text-align: left; }
 .home .logo .small { font-size: 15px; margin-bottom: 2px; }
 .home .logo .big { font-size: 30px; }
-.page-title { margin: 26px 0 22px; font-size: clamp(30px, 6vw, 44px); font-weight: 800; }
+.page-title {
+  margin: 26px 0 22px; font-size: clamp(30px, 6vw, 44px); font-weight: 900;
+  background: linear-gradient(#e4d4fc, #c4a4ec 45%, #9c78bc);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(1px 0 0 var(--outline)) drop-shadow(-1px 0 0 var(--outline))
+          drop-shadow(0 1px 0 var(--outline)) drop-shadow(0 -1px 0 var(--outline));
+}
 .panel h2 + p, .panel p { color: #d8d4ee; }
 .panel div h2 ~ h2 { margin-top: 22px; }
 .points { width: 100%; border-collapse: collapse; color: #d8d4ee; }

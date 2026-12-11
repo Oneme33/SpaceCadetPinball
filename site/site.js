@@ -57,7 +57,6 @@
   // time) until the reader picks one; with reduced motion they stay put.
   var arcade = document.getElementById('arcade');
   if (arcade) {
-    var LISTS = { week: 'This week', year: 'This year', all: 'All time' };
     var rowsEl = document.getElementById('arcade-rows');
     var board = arcade.querySelector('.hs-board');
     var champion = document.getElementById('hs-champion');
@@ -69,13 +68,11 @@
 
     var pressed = function () {
       arcade.querySelectorAll('button[data-list]').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.getAttribute('data-list') === state.list));
+        b.setAttribute('aria-selected', String(b.getAttribute('data-list') === state.list));
       });
       arcade.querySelectorAll('button[data-easy]').forEach(function (b) {
-        b.setAttribute('aria-pressed', String(b.getAttribute('data-easy') === state.easy));
+        b.setAttribute('aria-selected', String(b.getAttribute('data-easy') === state.easy));
       });
-      document.getElementById('arcade-board-name').textContent = LISTS[state.list];
-      document.getElementById('arcade-mode-name').textContent = state.easy === '1' ? 'Easy' : 'Normal';
     };
     var display = function (el, row) {
       el.querySelector('.hs-name').textContent = row ? row.i : '---';
@@ -177,7 +174,7 @@
     var wasOpen = nav.classList.contains('open');
     nav.classList.toggle('closing', !open && wasOpen && !still.matches);
     if (nav.classList.contains('closing')) {
-      fading = setTimeout(function () { nav.classList.remove('closing'); }, 250);
+      fading = setTimeout(function () { nav.classList.remove('closing'); }, 120);
     }
     nav.classList.toggle('open', open);
     document.body.classList.toggle('menu-open', open);

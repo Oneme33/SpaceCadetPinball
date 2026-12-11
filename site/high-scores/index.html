@@ -51,36 +51,27 @@
   </nav>
 
   <header class="hero small-hero">
-    <a class="home" href="/"><img class="icon" src="/icon.png" alt="" width="56" height="56"><span class="logo"><span class="small">3D Pinball</span><span class="big">Space Cadet</span></span></a>
     <h1 class="page-title">High scores</h1>
-    <nav class="actions">
-      <a class="button primary" href="/play/" data-count="play-from-high-scores"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play in your browser</a>
-    </nav>
   </header>
 
   <main>
-    <section class="panel hs-panel">
-      <div class="arcade" id="arcade" data-easy="0" data-list="week">
-        <div class="arcade-tabs" role="group" aria-label="Period">
-          <button type="button" data-list="week" aria-pressed="true">This week</button>
-          <button type="button" data-list="year" aria-pressed="false">This year</button>
-          <button type="button" data-list="all" aria-pressed="false">All time</button>
+    <section class="hs" id="arcade">
+      <div class="hs-tabs" role="tablist" aria-label="Period">
+        <button type="button" role="tab" data-list="week" aria-selected="true">This week</button>
+        <button type="button" role="tab" data-list="year" aria-selected="false">This year</button>
+        <button type="button" role="tab" data-list="all" aria-selected="false">All time</button>
+      </div>
+      <div class="hs-tabs hs-modes" role="tablist" aria-label="Mode">
+        <button type="button" role="tab" data-easy="0" aria-selected="true">Normal</button>
+        <button type="button" role="tab" data-easy="1" aria-selected="false">Easy</button>
+      </div>
+      <div class="hs-board" aria-live="polite">
+        <div class="hs-champion" id="hs-champion">
+          <span class="hs-tag">Grand champion</span>
+          <span class="hs-dmd hs-big"><b class="hs-name">---</b><span class="hs-score">0</span></span>
         </div>
-        <div class="hs-board">
-          <p class="hs-label">High scores</p>
-          <p class="hs-sub" aria-live="polite"><span id="arcade-board-name">This week</span> · <span id="arcade-mode-name">Normal</span></p>
-          <div class="hs-champion" id="hs-champion">
-            <span class="hs-tag">Grand champion</span>
-            <span class="hs-dmd hs-big"><b class="hs-name" id="hs-champion-name">---</b><span class="hs-score" id="hs-champion-score">0</span></span>
-          </div>
-          <ol class="hs-list" id="arcade-rows" start="2"></ol>
-          <p class="hs-note" id="hs-note" hidden></p>
-          <a class="hs-start" href="/play/" data-count="play-from-high-scores-board">Press start</a>
-        </div>
-        <div class="arcade-tabs" role="group" aria-label="Mode">
-          <button type="button" data-easy="0" aria-pressed="true">Normal</button>
-          <button type="button" data-easy="1" aria-pressed="false">Easy</button>
-        </div>
+        <ol class="hs-list" id="arcade-rows" start="2"></ol>
+        <p class="hs-note" id="hs-note" hidden></p>
       </div>
     </section>
 
@@ -91,6 +82,10 @@
         Normal and Easy mode each have their own. The weekly list starts fresh every Monday, the yearly one on 1 January.</p>
       <p class="note">Only three letters and a score are kept: no names, no accounts.</p>
     </section>
+
+    <nav class="actions bottom-actions">
+      <a class="button primary" href="/play/" data-count="play-from-high-scores"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play in your browser</a>
+    </nav>
   </main>
 
   <footer>

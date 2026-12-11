@@ -451,14 +451,12 @@ class _MessagePage extends StatefulWidget {
 
 class _MessagePageState extends State<_MessagePage> {
   final _text = TextEditingController();
-  final _contact = TextEditingController();
   bool _sending = false;
   MessageResult? _result;
 
   @override
   void dispose() {
     _text.dispose();
-    _contact.dispose();
     widget.game.takeKeyboard();
     super.dispose();
   }
@@ -466,17 +464,13 @@ class _MessagePageState extends State<_MessagePage> {
   Future<void> _send() async {
     if (_sending || _text.text.trim().length < 2) return;
     setState(() => _sending = true);
-    final result = await Online.message(
-      _text.text.trim(),
-      contact: _contact.text.trim(),
-    );
+    final result = await Online.message(_text.text.trim());
     if (!mounted) return;
     setState(() {
       _sending = false;
       _result = result;
       if (result == MessageResult.sent) {
         _text.clear();
-        _contact.clear();
       }
     });
   }
@@ -534,8 +528,6 @@ class _MessagePageState extends State<_MessagePage> {
         ),
         const SizedBox(height: 8),
         _field(_text, 'Your message', lines: 5, max: 2000),
-        const SizedBox(height: 6),
-        _field(_contact, 'E-mail for an answer (optional)'),
         if (_result case final r?) ...[
           const SizedBox(height: 8),
           Text(
