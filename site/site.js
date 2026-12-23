@@ -161,7 +161,34 @@
     screen.innerHTML = '';
     screen.appendChild(f);
     f.focus();
+    grow(screen);
   }
+
+  // The table starts small; once launched it fills the panel, but no taller
+  // than the window, and the page scrolls to show all of it.
+  function fit(screen) {
+    var room = screen.parentElement.clientWidth;
+    var tall = (window.innerHeight - 24) * 600 / 416;
+    var width = Math.floor(Math.min(room, tall));
+    screen.style.maxWidth = width + 'px';
+    return width;
+  }
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function grow(screen) {
+    var before = screen.getBoundingClientRect().width;
+    var after = fit(screen);
+    window.addEventListener('resize', function () { fit(screen); });
+    var shown = false;
+    function show() {
+      if (shown) return;
+      shown = true;
+      screen.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    screen.addEventListener('transitionend', show, { once: true });
+    // No transition (reduced motion, or already full size): show it now.
+    setTimeout(show, Math.abs(after - before) < 1 || still ? 0 : 600);
+  }
+
   var start = document.getElementById('start');
   if (!start) return;
   start.addEventListener('click', launch);

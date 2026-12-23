@@ -24,6 +24,8 @@ abstract final class InputBindings {
     LogicalKeyboardKey.shiftRight: GameAction.rightFlipper,
     LogicalKeyboardKey.arrowRight: GameAction.rightFlipper,
     LogicalKeyboardKey.space: GameAction.plunger,
+    // ↓ as well, as the DOS pinball games have it.
+    LogicalKeyboardKey.arrowDown: GameAction.plunger,
     LogicalKeyboardKey.escape: GameAction.pause,
     LogicalKeyboardKey.keyP: GameAction.pause,
     LogicalKeyboardKey.f2: GameAction.start,

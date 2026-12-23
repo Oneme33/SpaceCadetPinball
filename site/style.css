@@ -216,6 +216,10 @@ main { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; }
   border: 3px solid;
   border-color: var(--metal-dark) var(--metal-light) var(--metal-light) var(--metal-dark);
 }
+/* On the home page the table starts small; launching it grows it to fill the
+   panel (or the window's height) and brings it fully into view (site.js). */
+#play .screen { max-width: 560px; margin: 0 auto; transition: max-width .45s ease; }
+@media (prefers-reduced-motion: reduce) { #play .screen { transition: none; } }
 .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .start {
   position: absolute; inset: 0; width: 100%;
@@ -393,3 +397,86 @@ footer p { margin: 6px 0; }
 @media (prefers-reduced-motion: reduce) {
   .button, .card { transition: none; }
 }
+
+/* --- The poll (home page and /vote/): each game a row, its share of the
+   votes as a bar on the right, in the violet of the Play button. The bars
+   grow in when the poll scrolls into view (poll.js adds .shown). --- */
+.poll { display: grid; gap: 6px; margin: 18px 0 8px; }
+.poll.busy { opacity: .6; pointer-events: none; }
+.poll-row {
+  display: grid; grid-template-columns: 1fr minmax(150px, 36%); align-items: center; gap: 18px;
+  width: 100%; padding: 10px 14px; text-align: left; font: inherit; color: var(--white);
+  background: rgba(16, 14, 40, .55);
+  border: 1px solid #2c2850; border-left: 3px solid #2c2850;
+}
+button.poll-row { cursor: pointer; transition: background .15s, border-color .15s; }
+button.poll-row:hover, button.poll-row:focus-visible { background: #16123a; border-left-color: var(--violet); outline: none; }
+.poll-row.mine { border-color: var(--violet); background: #1a1440; }
+.poll-text { display: flex; flex-direction: column; min-width: 0; }
+.poll-text strong { font-weight: 700; }
+.poll-text small { color: var(--grey); font-size: 13px; }
+.poll-result { display: flex; align-items: center; gap: 10px; }
+.poll-track { flex: 1; height: 12px; background: #07061a; border: 1px solid #2c2850; overflow: hidden; }
+.poll-fill {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, #45309a, #8f72e8);
+  box-shadow: 0 0 8px rgba(143, 114, 232, .6);
+  transition: width .9s cubic-bezier(.2, .7, .2, 1);
+}
+.poll.shown .poll-fill { width: var(--share); }
+.poll-share { min-width: 3ch; text-align: right; color: var(--lavender); font-weight: 700; font-variant-numeric: tabular-nums; }
+.poll-count { margin: 6px 0 0; }
+button.poll-row.mine { border-left-color: var(--violet); }
+button.poll-row.mine .poll-text strong::after { content: " ✓"; color: var(--lavender); }
+.poll-warning { margin: 6px 0 0; color: #ffd3d3; font-size: 14px; }
+/* /vote/: one line per game, so the quiet word about supporting the project
+   next to it (under it on a phone) is in view with the poll. */
+.vote-hero { padding: 14px 16px 0; }
+.vote-hero .page-title { margin: 10px 0 0; line-height: 1.2; }
+.vote-hero + main .vote-panel { margin-top: 20px; }
+.vote-panel { display: grid; grid-template-columns: 1fr 270px; gap: 26px; align-items: start; }
+.vote-panel h2 { margin-bottom: 8px; }
+.vote-panel p { margin: 0; }
+.poll.slim { gap: 4px; margin: 12px 0 0; }
+.poll.slim .poll-row { padding: 6px 12px; gap: 14px; grid-template-columns: 1fr minmax(110px, 26%); }
+.poll.slim .poll-text { flex-direction: row; align-items: baseline; gap: 8px; }
+.poll.slim .poll-text strong { font-size: 15px; white-space: nowrap; }
+.poll.slim .poll-text small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.poll.slim .poll-track { height: 8px; }
+.poll.slim .poll-share { font-size: 14px; }
+.poll.slim .poll-count { margin-top: 8px; }
+.vote-support { padding: 16px; background: rgba(16, 14, 40, .55); border: 1px solid #2c2850; font-size: 15px; }
+.vote-support h2 { color: var(--lavender); text-transform: none; letter-spacing: 0; }
+.vote-support h2 small { color: var(--grey); font-weight: 400; font-size: 14px; }
+.vote-support .button { display: block; margin: 16px 3px; text-align: center; }
+/* The home page: only the standings, one thin line per game. */
+.poll.compact { gap: 2px; margin: 12px 0 4px; }
+.poll.compact .poll-row { padding: 5px 10px; gap: 14px; grid-template-columns: 1fr minmax(140px, 40%); background: rgba(16, 14, 40, .4); }
+.poll.compact .poll-text strong { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.poll.compact .poll-track { height: 8px; }
+.poll.compact .poll-share { font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .poll-fill { transition: none; } }
+@media (max-width: 720px) {
+  .poll-row { grid-template-columns: 1fr 96px; gap: 10px; padding: 10px 12px; }
+  .poll.compact .poll-row { grid-template-columns: 1fr 104px; gap: 8px; padding: 5px 8px; }
+  .poll.compact .poll-text strong { font-size: 13px; }
+  .poll-result { gap: 6px; }
+  .vote-hero { padding-top: 6px; }
+  .vote-hero .page-title { font-size: clamp(20px, 6.6vw, 30px); margin-top: 6px; }
+  .vote-hero + main .vote-panel { margin-top: 14px; }
+  .vote-panel { grid-template-columns: 1fr; gap: 10px; padding: 12px; }
+  .vote-panel > div > h2 { display: none; }
+  .vote-panel > div > p { font-size: 14px; line-height: 1.4; }
+  .poll.slim { gap: 3px; margin-top: 8px; }
+  .poll.slim .poll-text strong { font-size: 14px; }
+  .poll.slim .poll-row { grid-template-columns: 1fr 80px; gap: 8px; padding: 5px 10px; }
+  .poll.slim .poll-count { margin-top: 6px; font-size: 13px; }
+  .poll.slim .poll-text small { display: none; }
+  /* The button straight under the heading, so it shows without scrolling. */
+  .vote-support { display: flex; flex-direction: column; padding: 10px 12px; font-size: 14px; }
+  .vote-support h2 { font-size: 15px; }
+  .vote-support-button { order: 1; }
+  .vote-support h2 ~ p:not(.vote-support-button) { order: 2; }
+  .vote-support .button { margin: 3px 3px 12px; padding: 8px 16px; }
+  .vote-support .note { margin-top: 8px; font-size: 13px; }
+  }

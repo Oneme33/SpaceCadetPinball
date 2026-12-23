@@ -824,16 +824,27 @@ class SpaceCadetGame extends FlameGame with KeyboardEvents {
   /// Whether this game-over screen offers the support link.
   bool get asksSupport => _asksSupport;
 
+  /// Whether the game-over screen offers the poll for the next table.
+  bool get asksVote => !settings.voteFollowed;
+
   /// Opens the support page in the browser; [place] says where it was
   /// tapped, for the site's counts.
-  Future<void> openSupport(String place) async {
+  Future<void> openSupport(String place) {
     settings.supportFollowed = true;
     countVisitEvent('support-$place');
+    return _openPage(Support.url);
+  }
+
+  /// Opens the poll for the next table in the browser; [place] as above.
+  Future<void> openVote(String place) {
+    settings.voteFollowed = true;
+    countVisitEvent('vote-$place');
+    return _openPage(Vote.url);
+  }
+
+  Future<void> _openPage(String url) async {
     try {
-      await launchUrl(
-        Uri.parse(Support.url),
-        mode: LaunchMode.externalApplication,
-      );
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
     } on Object {
       // No browser to open it in: nothing to do.
     }

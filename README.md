@@ -116,8 +116,8 @@ The site and the web game count visits with SiteStats, the shared counter of all
 What it counts:
 
 - **Page views**, including `/play/` (`web/index.html` loads the script too), with their reading time.
-- **Clicks on buttons marked `data-count`**: `play-button`, `play-start`, `play-fullscreen`, `apk-download`, `support-*` and `play-from-*`.
-- **What the game reports through `window.visits`** (`lib/game/stats/`): `game-start`, `game-over` and the support clicks in the game.
+- **Clicks on buttons marked `data-count`**: `play-button`, `play-start`, `play-fullscreen`, `apk-download`, `support-*`, `play-from-*` and `vote-from-home`; the poll itself reports `vote` and `vote-undo`.
+- **What the game reports through `window.visits`** (`lib/game/stats/`): `game-start`, `game-over`, the support clicks in the game and `vote-game-over` (the poll button on the game-over screen).
 - **Clicks on links that leave the site.**
 
 "Do not track", "global privacy control", automated browsers and local development switch it off. The labels for these action names live in SiteStats' `sites.php`.

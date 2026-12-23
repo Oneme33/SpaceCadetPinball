@@ -21,3 +21,11 @@ abstract final class Support {
       finished > firstAfter &&
       (finished - firstAfter - 1) % every == 0;
 }
+
+/// The poll on the site: which classic table to rebuild next.
+///
+/// Voting is free, so the game-over screen offers it from the first game on,
+/// until the player has followed it once.
+abstract final class Vote {
+  static const url = 'https://space-cadet.nl/vote/';
+}

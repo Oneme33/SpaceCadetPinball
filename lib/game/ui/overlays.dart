@@ -59,9 +59,11 @@ bool _touch(SpaceCadetGame game) =>
     game.layoutOnScreen.mode == LayoutMode.phone;
 
 const _pink = Color(0xFFFF8FB0);
+const _lavender = Color(0xFFB8A4F0);
 
 /// The game-over screen: High Scores and New Game (on a phone there is no
-/// F2), and now and then a line about the project with a support button.
+/// F2), a button to the poll for the next table until it was followed once,
+/// and now and then a line about the project with a support button.
 class _GameOver extends StatefulWidget {
   const _GameOver({required this.game});
   final SpaceCadetGame game;
@@ -175,8 +177,8 @@ class _GameOverState extends State<_GameOver> {
                       Container(height: 2, color: _metalDark),
                       const SizedBox(height: 12),
                       const Text(
-                        'Space Cadet is free and without ads. '
-                        'Next on the list: Pinball Fantasies.',
+                        'Free play, no ads. But the server does like '
+                        'a coin now and then.',
                         textAlign: TextAlign.center,
                         style: _label,
                       ),
@@ -188,6 +190,15 @@ class _GameOverState extends State<_GameOver> {
                         color: _pink,
                         center: true,
                         onTap: () => game.openSupport('game-over'),
+                      ),
+                    if (game.asksVote)
+                      _Row(
+                        label: '★ Vote for the next table',
+                        color: _lavender,
+                        center: true,
+                        onTap: () => setState(() {
+                          game.openVote('game-over');
+                        }),
                       ),
                     Row(
                       children: [
@@ -747,7 +758,7 @@ const _pointValues = [
 const _guideSections = [
   (
     'Controls',
-    'Flippers: Z and / (or Shift, or the arrow keys). Plunger: hold Space, '
+    'Flippers: Z and / (or Shift, or the arrow keys). Plunger: hold Space or ↓, '
         'release to launch; the longer you pull, the harder the shot. Bump '
         'the table with X, . and ↑ — too much and the table tilts. Esc or P '
         'pauses.\n'

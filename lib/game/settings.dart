@@ -104,6 +104,11 @@ class Settings {
   bool get supportFollowed => _supportFollowed;
   set supportFollowed(bool v) => _set('support_followed', _supportFollowed = v);
 
+  /// Whether the player once followed the link to the poll.
+  late bool _voteFollowed = _get('vote_followed', false);
+  bool get voteFollowed => _voteFollowed;
+  set voteFollowed(bool v) => _set('vote_followed', _voteFollowed = v);
+
   /// The three letters last put on the online high scores, as the start
   /// for the next time.
   String get initials {
