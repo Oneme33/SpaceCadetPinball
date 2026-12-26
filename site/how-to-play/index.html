@@ -37,13 +37,19 @@
   <nav class="topnav" aria-label="Main">
     <a href="/" class="homelink" aria-label="Home"><img src="/icon.png" alt="" width="24" height="24"></a>
     <div class="links" id="menu">
-      <a style="--i:0" href="/how-to-play/" aria-current="page">How to play</a>
-      <a style="--i:1" href="/missions/">Missions</a>
-      <a style="--i:2" href="/high-scores/">High scores</a>
-      <a style="--i:3" href="/android/">Android</a>
-      <a style="--i:4" href="/faq/">Q&amp;A</a>
-      <a style="--i:5" href="/message/">Message</a>
-      <a style="--i:6" href="/play/" class="go">Play</a>
+      <div class="sub">
+        <button class="sub-toggle current" type="button" aria-expanded="false" aria-controls="about-menu" style="--i:0">About</button>
+        <div class="sub-links" id="about-menu">
+          <a style="--i:1" href="/how-to-play/" aria-current="page">How to play</a>
+          <a style="--i:2" href="/missions/">Missions</a>
+          <a style="--i:3" href="/faq/">Q&amp;A</a>
+        </div>
+      </div>
+      <a style="--i:4" href="/high-scores/">High scores</a>
+      <a style="--i:5" href="/vote/">Vote</a>
+      <a style="--i:6" href="/android/">Android</a>
+      <a style="--i:7" href="/message/">Message</a>
+      <a style="--i:8" href="/play/" class="go">Play</a>
     </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
       <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -151,7 +157,7 @@
   </main>
 
   <footer>
-    <p><a href="/">Home</a> · <a href="/how-to-play/">How to play</a> · <a href="/missions/">Missions and ranks</a> · <a href="/high-scores/">High scores</a> · <a href="/android/">Android app</a> · <a href="/faq/">Q&amp;A</a> · <a href="/message/">Leave a message</a> · <a href="/play/">Play</a></p>
+    <p><a href="/">Home</a> · <a href="/how-to-play/">How to play</a> · <a href="/missions/">Missions and ranks</a> · <a href="/high-scores/">High scores</a> · <a href="/vote/">Vote</a> · <a href="/android/">Android app</a> · <a href="/faq/">Q&amp;A</a> · <a href="/message/">Leave a message</a> · <a href="/play/">Play</a></p>
     <p>A fan-made recreation, not affiliated with or endorsed by Microsoft.
       3D Pinball for Windows – Space Cadet © Microsoft and Cinematronics.</p>
   </footer>

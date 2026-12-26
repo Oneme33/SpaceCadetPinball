@@ -65,6 +65,30 @@ a { color: var(--lavender); }
 .topnav a.go:hover { background: linear-gradient(#a184f0, #8466de 45%, #5139ac); }
 .topnav .links { display: contents; }
 .menu-toggle { display: none; }
+/* About: a word in the bar that drops down How to play, Missions and Q&A
+   (on hover, on a click or tap, and from the keyboard). */
+.topnav .sub { position: relative; display: flex; }
+.sub-toggle {
+  padding: 6px 12px; border: 0; border-radius: 2px; background: none; cursor: pointer;
+  color: #d8d4ee; font: inherit; font-size: 15px; font-weight: 600;
+}
+.sub-toggle::after { content: " ▾"; font-size: 11px; color: var(--lavender); }
+.sub-toggle:hover, .sub.open .sub-toggle { background: #10142e; color: #fff; }
+.sub-toggle.current {
+  color: #fff; text-decoration: underline; text-decoration-color: var(--red);
+  text-decoration-thickness: 3px; text-underline-offset: 7px;
+}
+.sub-links {
+  display: none; position: absolute; top: 100%; left: 0; z-index: 40; min-width: 170px;
+  flex-direction: column; padding: 6px; margin-top: 6px;
+  background: #05040f;
+  border: 3px solid; border-color: var(--metal-light) var(--metal-dark) var(--metal-dark) var(--metal-light);
+  box-shadow: 0 10px 30px #000c, 0 0 16px #7a5cd633;
+}
+/* A bridge over the gap, so the menu stays open on the way down to it. */
+.sub-links::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.sub:hover .sub-links, .sub.open .sub-links, .sub:has(:focus-visible) .sub-links { display: flex; }
+.sub-links a { white-space: nowrap; }
 .button .short { display: none; }
 
 /* Phones: the icon home on the left, a menu button on the right; the menu
@@ -119,6 +143,20 @@ a { color: var(--lavender); }
     animation-delay: calc(.12s + var(--i) * .07s);
   }
   .topnav .links a[aria-current="page"] { text-underline-offset: 9px; }
+  /* About as a small heading, its three pages under it like the rest. */
+  .topnav .sub { flex-direction: column; align-items: center; gap: 10px; position: static; }
+  .sub-toggle, .sub-toggle.current {
+    padding: 0; cursor: default; pointer-events: none; background: none;
+    font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--grey); text-decoration: none;
+    animation: warp .6s cubic-bezier(.15, .85, .25, 1) both; animation-delay: .12s;
+  }
+  .sub-toggle::after { content: none; }
+  .sub-links, .sub:hover .sub-links {
+    display: flex; position: static; flex-direction: column; align-items: center; gap: 10px;
+    padding: 0; margin: 0 0 8px; min-width: 0; background: none; border: 0; box-shadow: none;
+  }
+  .sub-links::before { content: none; }
   .topnav .links a.go {
     margin: 14px 0 0; padding: 10px 44px; font-style: normal; color: #fff;
     border: 3px solid; border-color: var(--metal) var(--metal-dark) var(--metal-dark) var(--metal);
@@ -140,7 +178,7 @@ a { color: var(--lavender); }
   to { transform: scale(1.4); opacity: .55; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .topnav .links a, .topnav .links::before { animation: none; }
+  .topnav .links a, .topnav .links::before, .sub-toggle { animation: none; }
 }
 
 .hero {

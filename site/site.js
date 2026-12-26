@@ -222,3 +222,18 @@
   matchMedia('(max-width: 720px)').addEventListener('change', function () { set(false); });
 })();
 
+
+// About in the menu bar: a click or tap opens and closes it (hover and the
+// keyboard open it by CSS); a click elsewhere or Esc closes it.
+(function () {
+  var sub = document.querySelector('.topnav .sub');
+  var button = sub && sub.querySelector('.sub-toggle');
+  if (!button) return;
+  function set(open) {
+    sub.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  button.addEventListener('click', function () { set(!sub.classList.contains('open')); });
+  document.addEventListener('click', function (e) { if (!sub.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
