@@ -480,3 +480,53 @@ button.poll-row.mine .poll-text strong::after { content: " ✓"; color: var(--la
   .vote-support .button { margin: 3px 3px 12px; padding: 8px 16px; }
   .vote-support .note { margin-top: 8px; font-size: 13px; }
   }
+
+/* --- /vote/: the screenshots, small in a strip (on phones one row to swipe
+   through); a click shows one large in a dialog over the page. --- */
+.shots { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-bottom: 12px; }
+.shot-thumb {
+  display: flex; flex-direction: column; gap: 6px; padding: 0; min-width: 0;
+  background: none; border: 0; color: var(--grey); font: inherit; font-size: 12px; line-height: 1.25;
+  text-align: center; cursor: zoom-in;
+}
+.shot-thumb img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  border: 1px solid #2c2850; transition: border-color .15s, transform .15s;
+}
+.shot-thumb:hover img, .shot-thumb:focus-visible img { border-color: var(--violet); transform: translateY(-2px); }
+.shot-thumb:hover, .shot-thumb:focus-visible { color: var(--white); outline: none; }
+@media (max-width: 720px) {
+  .shots {
+    display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -22px 12px; padding: 0 22px 8px; scroll-padding: 0 22px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .shots::-webkit-scrollbar { display: none; }
+  .shot-thumb { flex: 0 0 42%; scroll-snap-align: start; }
+}
+
+.shot {
+  padding: 0; border: 0; background: none; color: var(--white);
+  max-width: min(94vw, 820px); overflow: visible;
+}
+.shot::backdrop { background: rgba(0, 0, 0, .82); }
+.shot figure { margin: 0; }
+.shot img {
+  display: block; width: auto; height: auto; max-width: min(94vw, 820px); max-height: 80vh; margin: 0 auto;
+  border: 3px solid; border-color: var(--metal-light) var(--metal-dark) var(--metal-dark) var(--metal-light);
+  background: #000;
+}
+.shot figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 14px; }
+.shot-title { font-weight: 700; }
+.shot-source { color: var(--grey); }
+.shot button {
+  position: absolute; width: 40px; height: 40px; border: 0; border-radius: 50%; padding: 0;
+  background: rgba(20, 16, 50, .85); color: var(--white); font-size: 26px; line-height: 40px; cursor: pointer;
+}
+.shot button:hover { background: var(--violet); }
+.shot-prev { left: -52px; top: 40%; }
+.shot-next { right: -52px; top: 40%; }
+.shot-close { right: -52px; top: -6px; }
+@media (max-width: 960px) {
+  .shot-prev { left: 6px; } .shot-next { right: 6px; } .shot-close { right: 6px; top: 6px; }
+}

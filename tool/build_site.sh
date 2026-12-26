@@ -23,6 +23,8 @@ for page in site/*/index.html; do
   dir=$(dirname "$page")
   mkdir -p "$OUT/${dir#site/}"
   cp "$page" "$OUT/${dir#site/}/"
+  # And a page's own pictures (the screenshots of /vote/).
+  if [ -d "$dir/img" ]; then cp -R "$dir/img" "$OUT/${dir#site/}/"; fi
 done
 cp web/icons/Icon-512.png "$OUT/icon.png"
 # The date of this build as the sitemap's lastmod, so search engines see the

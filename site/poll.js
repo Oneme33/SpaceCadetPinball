@@ -134,3 +134,76 @@
 
   load();
 })();
+
+// /vote/: a strip of small screenshots, one per game; a click shows it full
+// size in a dialog, with the game's name and where the screenshot comes from.
+(function () {
+  var strip = document.getElementById('shots');
+  var dialog = document.getElementById('shot');
+  if (!strip || !dialog || !dialog.showModal) return;
+  var moby = 'https://www.mobygames.com/game/';
+  var shots = [
+    ['fulltilt', 'Full Tilt! Pinball', 'Skulduggery', moby + '4476/full-tilt-pinball/screenshots/windows/256793/'],
+    ['fulltilt2', 'Full Tilt! 2 Pinball', 'Mad Scientist', moby + '903/full-tilt-2-pinball/screenshots/win3x/772901/'],
+    ['ultra3d', '3-D Ultra Pinball', 'The colony', moby + '935/3-d-ultra-pinball/screenshots/macintosh/466664/'],
+    ['extreme', 'Extreme Pinball', 'Rock Fantasy', moby + '278/extreme-pinball/screenshots/dos/1818/'],
+    ['psycho', 'Psycho Pinball', 'Psycho', moby + '4944/psycho-pinball/screenshots/dos/18819/'],
+    ['hyper3d', 'Hyper 3-D Pinball', 'Funfair', moby + '5715/hyper-3-d-pinball/screenshots/dos/244766/'],
+    ['mspa', 'Microsoft Pinball Arcade', 'Haunted House', moby + '1302/microsoft-pinball-arcade/screenshots/windows/10628/'],
+    ['absolute', 'Absolute Pinball', 'Desert Run', moby + '2260/absolute-pinball/screenshots/dos/379102/']
+  ];
+  var img = dialog.querySelector('img');
+  var title = dialog.querySelector('.shot-title');
+  var source = dialog.querySelector('.shot-source');
+  var at = 0;
+
+  shots.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'shot-thumb';
+    b.setAttribute('aria-label', 'Show ' + s[1] + ' larger');
+    var t = document.createElement('img');
+    t.src = '/vote/img/' + s[0] + '-thumb.webp';
+    t.alt = s[1] + ': ' + s[2];
+    t.loading = 'lazy';
+    t.width = 320; t.height = 240;
+    var c = document.createElement('span');
+    c.textContent = s[1];
+    b.appendChild(t);
+    b.appendChild(c);
+    b.onclick = function () { open(i); };
+    strip.appendChild(b);
+  });
+
+  function show(i) {
+    at = (i + shots.length) % shots.length;
+    var s = shots[at];
+    img.src = '/vote/img/' + s[0] + '.webp';
+    img.alt = s[1] + ': ' + s[2];
+    title.textContent = s[1] + ' · ' + s[2];
+    source.href = s[3];
+  }
+  function open(i) {
+    show(i);
+    dialog.showModal();
+    if (window.visits && window.visits.event) window.visits.event('screenshot');
+  }
+  dialog.querySelector('.shot-prev').onclick = function () { show(at - 1); };
+  dialog.querySelector('.shot-next').onclick = function () { show(at + 1); };
+  dialog.querySelector('.shot-close').onclick = function () { dialog.close(); };
+  // A click beside the picture (on the backdrop) closes it; Esc does by itself.
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+  // On a phone: swipe the picture left or right for the next or previous game.
+  var startX = null;
+  img.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  img.addEventListener('touchend', function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+  });
+})();
